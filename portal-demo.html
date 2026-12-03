@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Демо закрытого контура — ООО «Экометт-Луч»</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .portal-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
+    .portal-nav { display: grid; gap: 8px; }
+    .portal-tab {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    }
+    .portal-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .portal-pane { display: none; }
+    .portal-pane.active { display: block; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .data-table th, .data-table td {
+      padding: 12px 10px; border-bottom: 1px solid var(--border); text-align: left;
+    }
+    .data-table th { font-size: 0.76rem; text-transform: uppercase; color: var(--text-muted); font-family: var(--font-mono); }
+    @media (max-width: 860px) { .portal-layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <div class="container proto-bar-inner">
+    <span><strong>ДЕМО-МАКЕТ ЗАКРЫТОГО КОНТУРА</strong> — Показана структура, роли и модули без реальных персональных данных.</span>
+    <span><a href="survey.html">Согласовать настройки в опроснике →</a></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand"><span class="brand-mark">ЭМЛ</span><span>ПОРТАЛ ЭМЛ (ДЕМО)</span></a>
+    <div class="header-actions">
+      <a href="about.html" class="btn-portal">Выйти в открытый контур</a>
+    </div>
+  </div>
+</header>
+
+<section class="section-sm">
+  <div class="container">
+    <div class="portal-layout">
+      <aside class="card" style="padding:16px;">
+        <div class="tabular" style="font-size:0.74rem;color:var(--text-muted);margin-bottom:10px;">РАЗДЕЛЫ ЗАКРЫТОГО КОНТУРА</div>
+        <div class="portal-nav">
+          <button class="portal-tab active" onclick="openPortalTab('roles', this)">1. Структура и глубина данных</button>
+          <button class="portal-tab" onclick="openPortalTab('status', this)">2. Статусы объектов и ППР</button>
+          <button class="portal-tab" onclick="openPortalTab('regs', this)">3. Регламенты и анализы</button>
+          <button class="portal-tab" onclick="openPortalTab('calc', this)">4. Калькулятор CAPEX / OPEX</button>
+        </div>
+      </aside>
+
+      <div>
+        <!-- Таб 1: Структура ролей и глубины контактов -->
+        <div id="pane-roles" class="portal-pane active card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+            <div>
+              <span class="eyebrow">Матрица доступа и публикаций</span>
+              <h2>Структура ролей: от собственников до специалистов</h2>
+            </div>
+            <a href="survey.html" class="btn btn-primary" style="padding:9px 14px;font-size:0.84rem;">Настроить в опроснике</a>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Уровень</th>
+                  <th>Позиция / Роль</th>
+                  <th>Глубина контактов</th>
+                  <th>Доступ к закрытому контуру</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Собственники</strong></td>
+                  <td>Председатель СД / Патентообладатель</td>
+                  <td>ФИО (по согласованию), прямой канал скрыт</td>
+                  <td>Полный (финансы, договоры, согласование)</td>
+                  <td><span class="badge badge-tbd">На согласовании</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Управление</strong></td>
+                  <td>Директор по развитию / Идеолог / GR</td>
+                  <td>ФИО + приёмная (без личных номеров)</td>
+                  <td>Стратегия, объекты, аналитика, KPI</td>
+                  <td><span class="badge badge-tbd">На согласовании</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Администрация</strong></td>
+                  <td>Руководитель филиала / Офис-менеджмент</td>
+                  <td>Корпоративный телефон и email</td>
+                  <td>Документооборот, реестр отгрузок</td>
+                  <td><span class="badge badge-tbd">Ожидает заполнения</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Специалисты</strong></td>
+                  <td>Главный технолог, инженер ГЗУ, эколог</td>
+                  <td>Маршрутизация через B2B-формы</td>
+                  <td>Регламенты модулей 1–3, протоколы проб</td>
+                  <td><span class="badge badge-nir">Активно в модели</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Таб 2: Статусы объектов -->
+        <div id="pane-status" class="portal-pane card">
+          <span class="eyebrow">Операционный мониторинг</span>
+          <h2>Статусы площадок и разрешительной документации</h2>
+          <div style="overflow-x:auto;margin-top:16px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Объект</th>
+                  <th>Текущая стадия</th>
+                  <th>Узкое место / Задача</th>
+                  <th>Ответственная позиция</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Приморская ГРЭС</strong></td>
+                  <td><span class="badge badge-ope">ОПЭ (300 тыс. т/год)</span></td>
+                  <td>Вопросы КЭР / Росприроднадзора, обновление статуса ОПЭ</td>
+                  <td>Руководитель филиала / GR</td>
+                </tr>
+                <tr>
+                  <td><strong>Нерюнгринская ГРЭС + Чульманская ТЭЦ</strong></td>
+                  <td><span class="badge badge-nir">НИР (МРГ РС(Я))</span></td>
+                  <td>Протоколы испытаний сырья для стройматериалов</td>
+                  <td>Инженер-технолог</td>
+                </tr>
+                <tr>
+                  <td><strong>Западно-Сибирская ТЭЦ</strong></td>
+                  <td><span class="badge badge-nir">Адаптация ТЗ НИОКР</span></td>
+                  <td>Сбор объёмов образования и химсостава</td>
+                  <td>Проектный менеджер</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Таб 3: Регламенты -->
+        <div id="pane-regs" class="portal-pane card">
+          <span class="eyebrow">База знаний инженера</span>
+          <h2>Технологические регламенты и лабораторный архив</h2>
+          <div class="grid-2" style="margin-top:16px;">
+            <div class="card" style="background:var(--surface-alt);">
+              <h3>Карта контроля Модуля 1–3</h3>
+              <p style="font-size:0.88rem;color:var(--text-muted);margin-top:6px;">Регламент обслуживания врезок № 5/5а, гидроциклонов, 5 ступеней ММС и вакуум-фильтра.</p>
+              <span class="badge badge-tbd" style="margin-top:10px;">Заглушка документа</span>
+            </div>
+            <div class="card" style="background:var(--surface-alt);">
+              <h3>Протоколы НИУ «МЭИ» и ГОСТ</h3>
+              <p style="font-size:0.88rem;color:var(--text-muted);margin-top:6px;">Заключение № 2116250 (вода ≤350 мг/л), паспорта качества угля, ЖК и песка.</p>
+              <span class="badge badge-ope" style="margin-top:10px;">Верифицировано</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Таб 4: Калькулятор CAPEX/OPEX -->
+        <div id="pane-calc" class="portal-pane card">
+          <span class="eyebrow">Финансово-инженерная модель (демо)</span>
+          <h2>Калькулятор модулей (параметры на уточнении)</h2>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">Демонстрация структуры калькулятора для оценки новых объектов. Точные цены фракций (`PRICE_COAL`, `PRICE_FE`, `PRICE_SAND`) и поэлементный CAPEX/OPEX заполняются в закрытом контуре.</p>
+          <div class="grid-3">
+            <div class="card" style="background:var(--surface-alt);">
+              <div class="tabular" style="font-size:0.75rem;color:var(--text-muted);">МОДУЛЬ 1 (УГОЛЬ)</div>
+              <div style="font-weight:800;margin-top:6px;">CAPEX_1 / OPEX_1</div>
+              <span class="badge badge-tbd" style="margin-top:8px;">Уточняется</span>
+            </div>
+            <div class="card" style="background:var(--surface-alt);">
+              <div class="tabular" style="font-size:0.75rem;color:var(--text-muted);">МОДУЛЬ 2 (ЖК)</div>
+              <div style="font-weight:800;margin-top:6px;">CAPEX_2 / OPEX_2</div>
+              <span class="badge badge-tbd" style="margin-top:8px;">Уточняется</span>
+            </div>
+            <div class="card" style="background:var(--surface-alt);">
+              <div class="tabular" style="font-size:0.75rem;color:var(--text-muted);">МОДУЛЬ 3 (ПЕСОК)</div>
+              <div style="font-weight:800;margin-top:6px;">CAPEX_3 / OPEX_3</div>
+              <span class="badge badge-tbd" style="margin-top:8px;">Уточняется</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="assets/app.js"></script>
+<script>
+  function openPortalTab(id, btn) {
+    document.querySelectorAll('.portal-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.portal-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pane-' + id).classList.add('active');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Объекты (ТЭС / ГРЭС / держатели отходов) — ООО «Экометт-Луч»</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .map-node { cursor: pointer; transition: transform 0.2s ease; }
+    .map-node:hover circle.core { r: 10; }
+    .obj-card.highlighted {
+      border-color: var(--blue-bright);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2), var(--shadow-md);
+    }
+    .holder-list {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+    }
+    .holder-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 18px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .holder-num {
+      width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+      background: #EFF6FF; color: var(--blue); font-family: var(--font-mono);
+      font-weight: 700; display: grid; place-items: center; font-size: 0.85rem;
+    }
+    @media (max-width: 720px) { .holder-list { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <div class="container proto-bar-inner">
+    <span><strong>ИНТЕРАКТИВНЫЙ ПРОТОТИП v1.1</strong> — Кликните по точке на карте РФ или выберите фильтр стадии.</span>
+    <span><a href="survey.html">Уточнить объёмы по станциям в опроснике →</a></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand"><span class="brand-mark">ЭМЛ</span><span>ЭКОМЕТТ-ЛУЧ</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about.html">О компании</a></li>
+      <li><a href="objects.html">Объекты ТЭС/ГРЭС</a></li>
+      <li><a href="first-stage.html">Первый передел</a></li>
+      <li><a href="second-stage.html">Второй передел</a></li>
+      <li><a href="news.html">Новости</a></li>
+      <li><a href="survey.html">Опросник</a></li>
+    </ul>
+    <div class="header-actions">
+      <a href="login.html" class="btn-portal">Закрытый контур</a>
+      <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="section-dark section-sm">
+  <div class="container">
+    <span class="eyebrow">География присутствия и воронка проектов</span>
+    <h1>Объекты: ТЭС, ГРЭС и держатели промышленных отвалов</h1>
+    <p class="lead" style="margin-top:10px;max-width:780px;">От действующего флагманского комплекса на Приморской ГРЭС до проектов НИР и площадок из перечня Совета Федерации РФ.</p>
+
+    <!-- Интерактивная карта РФ -->
+    <div class="hud-panel hud-grid-bg" style="margin-top:28px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <span class="tabular" style="font-size:0.78rem;color:#93C5FD;">GEO-MATRIX // СИБИРЬ — ЯКУТИЯ — ДАЛЬНИЙ ВОСТОК</span>
+        <div style="display:flex;gap:14px;font-size:0.76rem;">
+          <span style="color:#6EE7B7;">● ОПЭ / Комплекс</span>
+          <span style="color:#60A5FA;">● НИР / НИОКР</span>
+          <span style="color:#FCD34D;">● Перспективные (СФ)</span>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 920 310" width="100%" style="display:block;">
+        <!-- Стилизованный контур макрорегиона РФ -->
+        <path d="M40,180 Q95,90 190,105 T360,85 T540,70 T710,95 T875,145 L840,225 Q750,255 680,235 T510,220 T320,230 T130,225 Z"
+              fill="rgba(30, 58, 138, 0.22)" stroke="rgba(96, 165, 250, 0.4)" stroke-width="1.5"/>
+        <!-- Транссиб / логистическая ось -->
+        <path d="M170,185 Q340,198 545,162 T785,222" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+        <!-- 1. Западно-Сибирская ТЭЦ -->
+        <g class="map-node" onclick="focusObject('zstec')">
+          <circle cx="185" cy="182" r="16" fill="rgba(59,130,246,0.22)"/>
+          <circle class="core" cx="185" cy="182" r="7" fill="#3B82F6" stroke="#fff" stroke-width="1.5"/>
+          <text x="185" y="156" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="700">Западно-Сибирская ТЭЦ</text>
+          <text x="185" y="212" text-anchor="middle" fill="#93C5FD" font-size="10" font-family="JetBrains Mono">НИР / ТЗ НИОКР</text>
+        </g>
+
+        <!-- 2. Северская ТЭЦ -->
+        <g class="map-node" onclick="focusObject('seversk')">
+          <circle cx="310" cy="166" r="16" fill="rgba(245,158,11,0.2)"/>
+          <circle class="core" cx="310" cy="166" r="7" fill="#F59E0B" stroke="#fff" stroke-width="1.5"/>
+          <text x="310" y="140" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="700">Северская ТЭЦ (Томск)</text>
+          <text x="310" y="196" text-anchor="middle" fill="#FCD34D" font-size="10" font-family="JetBrains Mono">Перспективный (СФ)</text>
+        </g>
+
+        <!-- 3. Нерюнгринская ГРЭС и Чульманская ТЭЦ -->
+        <g class="map-node" onclick="focusObject('yakutia')">
+          <circle cx="565" cy="135" r="18" fill="rgba(59,130,246,0.24)"/>
+          <circle class="core" cx="565" cy="135" r="7.5" fill="#3B82F6" stroke="#fff" stroke-width="1.5"/>
+          <text x="565" y="106" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="700">Нерюнгринская ГРЭС + Чульманская ТЭЦ</text>
+          <text x="565" y="166" text-anchor="middle" fill="#93C5FD" font-size="10" font-family="JetBrains Mono">НИР • &gt;14 млн т (Якутия)</text>
+        </g>
+
+        <!-- 4. Приморская ГРЭС (Флагман) -->
+        <g class="map-node" onclick="focusObject('primorskaya')">
+          <circle cx="775" cy="192" r="22" fill="rgba(16,185,129,0.28)"/>
+          <circle class="core" cx="775" cy="192" r="9" fill="#10B981" stroke="#fff" stroke-width="2"/>
+          <text x="775" y="160" text-anchor="middle" fill="#6EE7B7" font-size="12" font-weight="800">★ Приморская ГРЭС (ФЛАГМАН)</text>
+          <text x="775" y="222" text-anchor="middle" fill="#A7F3D0" font-size="10" font-family="JetBrains Mono">ОПЭ 300 тыс. т/год</text>
+        </g>
+
+        <!-- 5. Артёмовская ТЭЦ & Владивостокская ТЭЦ-2 -->
+        <g class="map-node" onclick="focusObject('artem')">
+          <circle cx="725" cy="245" r="13" fill="rgba(245,158,11,0.2)"/>
+          <circle class="core" cx="725" cy="245" r="6" fill="#F59E0B" stroke="#fff" stroke-width="1.5"/>
+          <text x="642" y="250" text-anchor="end" fill="#FDE68A" font-size="10.5" font-weight="700">Артёмовская ТЭЦ</text>
+        </g>
+        <g class="map-node" onclick="focusObject('vladivostok')">
+          <circle cx="805" cy="252" r="13" fill="rgba(245,158,11,0.2)"/>
+          <circle class="core" cx="805" cy="252" r="6" fill="#F59E0B" stroke="#fff" stroke-width="1.5"/>
+          <text x="822" y="256" text-anchor="start" fill="#FDE68A" font-size="10.5" font-weight="700">Владивостокская ТЭЦ-2</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar">
+      <button class="filter-pill active" onclick="filterObjects('all', this)">Все объекты (6)</button>
+      <button class="filter-pill" onclick="filterObjects('ope', this)">ОПЭ / Пром. комплекс</button>
+      <button class="filter-pill" onclick="filterObjects('nir', this)">НИР и НИОКР</button>
+      <button class="filter-pill" onclick="filterObjects('future', this)">Перспективные (Перечень СФ)</button>
+    </div>
+
+    <div class="grid-2" id="objectsGrid">
+      <article class="card obj-card" id="card-primorskaya" data-stage="ope">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span class="badge badge-ope">ОПЭ • КОМПЛЕКС 300 ТЫС. Т/ГОД</span>
+          <span class="tabular" style="font-size:0.78rem;color:var(--text-muted);">Приморский край, Лучегорск</span>
+        </div>
+        <h3>Приморская ГРЭС (Флагманский объект)</h3>
+        <p style="color:var(--text-muted);font-size:0.92rem;margin-top:8px;">Построен модульный комплекс с врезками № 5 и № 5а в пульпопровод ГЗУ (Бикинский бурый уголь, 100 г/л), насосной станцией и замкнутым водооборотом. Отработана цепочка получения угля, ЖК и песка.</p>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;gap:18px;flex-wrap:wrap;font-size:0.84rem;">
+          <span>Накоплено: <strong class="tabular">70 млн т</strong></span>
+          <span>Образование: <strong class="tabular">1,5 млн т/год</strong></span>
+        </div>
+      </article>
+
+      <article class="card obj-card" id="card-yakutia" data-stage="nir">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span class="badge badge-nir">НИР • РАБОЧАЯ ГРУППА</span>
+          <span class="tabular" style="font-size:0.78rem;color:var(--text-muted);">Республика Саха (Якутия)</span>
+        </div>
+        <h3>Нерюнгринская ГРЭС и Чульманская ТЭЦ</h3>
+        <p style="color:var(--text-muted);font-size:0.92rem;margin-top:8px;">Комплексные исследования состава ЗШО V класса опасности для выпуска строительных материалов в рамках межведомственной рабочей группы (Приказ МинЖКХ РС(Я) № 261-ОД).</p>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;gap:18px;flex-wrap:wrap;font-size:0.84rem;">
+          <span>Накоплено: <strong class="tabular">&gt;14 млн т (98% ЗШО региона)</strong></span>
+        </div>
+      </article>
+
+      <article class="card obj-card" id="card-zstec" data-stage="nir">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span class="badge badge-nir">НИР / ПОДГОТОВКА НИОКР</span>
+          <span class="tabular" style="font-size:0.78rem;color:var(--text-muted);">Сибирский ФО</span>
+        </div>
+        <h3>Западно-Сибирская ТЭЦ</h3>
+        <p style="color:var(--text-muted);font-size:0.92rem;margin-top:8px;">Конкретизация и адаптация типового технического задания на проведение НИОКР под характеристики угольной золы и шлака станции.</p>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;gap:18px;flex-wrap:wrap;font-size:0.84rem;">
+          <span>Объёмы: <span class="badge badge-tbd">Уточняются</span></span>
+        </div>
+      </article>
+
+      <article class="card obj-card" id="card-artem" data-stage="future">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span class="badge badge-future">ПЕРСПЕКТИВНЫЙ • ПЕРЕЧЕНЬ СФ</span>
+          <span class="tabular" style="font-size:0.78rem;color:var(--text-muted);">Приморский край</span>
+        </div>
+        <h3>Артёмовская ТЭЦ</h3>
+        <p style="color:var(--text-muted);font-size:0.92rem;margin-top:8px;">Включена в перечень объектов высокотехнологичной переработки ЗШО (Решение Совета Федерации № 3.6-01/3143@).</p>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;gap:18px;flex-wrap:wrap;font-size:0.84rem;">
+          <span>Объёмы: <span class="badge badge-tbd">Уточняются</span></span>
+        </div>
+      </article>
+
+      <article class="card obj-card" id="card-vladivostok" data-stage="future">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span class="badge badge-future">ПЕРСПЕКТИВНЫЙ • ПЕРЕЧЕНЬ СФ</span>
+          <span class="tabular" style="font-size:0.78rem;color:var(--text-muted);">Приморский край</span>
+        </div>
+        <h3>Владивостокская ТЭЦ-2</h3>
+        <p style="color:var(--text-muted);font-size:0.92rem;margin-top:8px;">Включена в перечень объектов высокотехнологичной переработки ЗШО угольной генерации (Решение Совета Федерации № 3.6-01/3143@).</p>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;gap:18px;flex-wrap:wrap;font-size:0.84rem;">
+          <span>Объёмы: <span class="badge badge-tbd">Уточняются</span></span>
+        </div>
+      </article>
+
+      <article class="card obj-card" id="card-seversk" data-stage="future">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <span class="badge badge-future">ПЕРСПЕКТИВНЫЙ • ПЕРЕЧЕНЬ СФ</span>
+          <span class="tabular" style="font-size:0.78rem;color:var(--text-muted);">Томская область</span>
+        </div>
+        <h3>Северская ТЭЦ</h3>
+        <p style="color:var(--text-muted);font-size:0.92rem;margin-top:8px;">Включена в перечень объектов высокого передела ЗШО Сибирского региона (Решение Совета Федерации № 3.6-01/3143@).</p>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);display:flex;gap:18px;flex-wrap:wrap;font-size:0.84rem;">
+          <span>Объёмы: <span class="badge badge-tbd">Уточняются</span></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Справочный блок для иных держателей отходов -->
+<section class="section" style="background:var(--surface-alt);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Расширение контура</span>
+      <h2>Подключение иных держателей техногенных отходов и ресурсов</h2>
+      <p class="lead">Помимо угольных ТЭС и ГРЭС, модульная технология «Экометт-Луч» адаптируется под задачи промышленных предприятий с накопленными минеральными и топливными отвалами:</p>
+    </div>
+    <div class="holder-list">
+      <div class="holder-item">
+        <div class="holder-num">01</div>
+        <div>
+          <h3>Угольные разрезы и обогатительные фабрики</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-top:4px;">Переработка хвостов углеобогащения, шламоотстойников и породных отвалов с доизвлечением товарного угля и строительного песка.</p>
+        </div>
+      </div>
+      <div class="holder-item">
+        <div class="holder-num">02</div>
+        <div>
+          <h3>Металлургические предприятия и шлакоотвалы</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-top:4px;">Многоступенчатая безреагентная магнитная сепарация железосодержащих шламов и получение минерального строительного сырья.</p>
+        </div>
+      </div>
+      <div class="holder-item">
+        <div class="holder-num">03</div>
+        <div>
+          <h3>Промышленные и коммунальные котельные ЖКХ</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-top:4px;">Снижение объёмов вывоза золошлака, возврат недожога в топливный цикл и передача песка для дорожных и рекультивационных работ.</p>
+        </div>
+      </div>
+      <div class="holder-item">
+        <div class="holder-num">04</div>
+        <div>
+          <h3>Горно-обогатительные комбинаты (ГОКи)</h3>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-top:4px;">Вовлечение техногенных минеральных образований в хозяйственный оборот с замкнутым водооборотом без реагентов.</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:28px;">
+      <a href="index.html#audit-form" class="btn btn-primary">Оставить заявку на обследование объекта</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© ООО «Экометт-Луч» • Прототип раздела «Объекты»</span>
+      <span><a href="survey.html" style="color:#6EE7B7;">Перейти в мобильный опросник →</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+  function filterObjects(stage, btn) {
+    document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    document.querySelectorAll('.obj-card').forEach(card => {
+      card.style.display = (stage === 'all' || card.dataset.stage === stage) ? '' : 'none';
+    });
+  }
+  function focusObject(id) {
+    filterObjects('all', document.querySelector('.filter-pill'));
+    document.querySelectorAll('.obj-card').forEach(c => c.classList.remove('highlighted'));
+    const target = document.getElementById('card-' + id);
+    if (target) {
+      target.classList.add('highlighted');
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+</script>
+</body>
+</html>

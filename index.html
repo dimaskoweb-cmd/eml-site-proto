@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ООО «Экометт-Луч» — Глубокая безотходная переработка ЗШС</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .hero-wrap { padding: 48px 0 68px; position: relative; }
+    .hero-top-switch {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px;
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 12px; margin-bottom: 24px;
+    }
+    .hero-switch-btn {
+      padding: 8px 14px; border-radius: 8px; border: none; background: transparent;
+      color: #94A3B8; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      font-family: var(--font-mono); transition: all 0.18s ease;
+    }
+    .hero-switch-btn.active {
+      background: linear-gradient(135deg, #1E40AF, #047857); color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.05fr 1.15fr; gap: 36px; align-items: center;
+    }
+    .hero-kpi-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px;
+    }
+    .hero-kpi {
+      background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px; padding: 14px 12px;
+    }
+    .hero-kpi-val { font-size: 1.35rem; font-weight: 800; color: #6EE7B7; font-family: var(--font-mono); }
+    .hero-kpi-lbl { font-size: 0.76rem; color: #CBD5E1; margin-top: 4px; line-height: 1.3; }
+    .hero-visual { display: none; }
+    .hero-visual.active { display: block; }
+    .hud-meter-row { display: grid; gap: 12px; margin-top: 16px; }
+    .hud-meter-bar {
+      height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden;
+    }
+    .hud-meter-fill { height: 100%; border-radius: 999px; }
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="proto-bar">
+  <div class="container proto-bar-inner">
+    <span><strong>ИНТЕРАКТИВНЫЙ ПРОТОТИП v1.1</strong> — Персональные данные скрыты до согласования структуры.</span>
+    <span><a href="survey.html">Открыть мобильный опросник для согласования данных →</a></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">ЭМЛ</span>
+      <span>ЭКОМЕТТ-ЛУЧ</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about.html">О компании</a></li>
+      <li><a href="objects.html">Объекты ТЭС/ГРЭС</a></li>
+      <li><a href="first-stage.html">Первый передел</a></li>
+      <li><a href="second-stage.html">Второй передел</a></li>
+      <li><a href="news.html">Новости</a></li>
+      <li><a href="survey.html">Опросник</a></li>
+    </ul>
+    <div class="header-actions">
+      <a href="login.html" class="btn-portal">Закрытый контур</a>
+      <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="section-dark hero-wrap">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <span class="eyebrow">Технологический оператор полного цикла • BOO / СП</span>
+      <div class="hero-top-switch" role="tablist" aria-label="Выбор варианта первого экрана">
+        <button class="hero-switch-btn active" onclick="switchHero('A', this)">Вариант А: Схема ГЗУ</button>
+        <button class="hero-switch-btn" onclick="switchHero('B', this)">Вариант Б: Инженерный HUD</button>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1>Глубокая безотходная переработка золошлаковых смесей ТЭС и промышленных отвалов</h1>
+        <p class="lead" style="margin-top:16px;">
+          Встраиваемся в магистральный пульпопровод ГЗУ без остановки станции, осветляем воду на <strong style="color:#6EE7B7;">99,65%</strong> и превращаем <strong style="color:#fff;">100% отбираемой ЗШС</strong> в сертифицированную товарную продукцию без химических реагентов.
+        </p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;">
+          <a href="#audit-form" class="btn btn-primary">Решить задачу накопления ЗШО</a>
+          <a href="second-stage.html" class="btn btn-secondary">Каталог продукции и услуг</a>
+        </div>
+        <div class="hero-kpi-strip">
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">100%</div>
+            <div class="hero-kpi-lbl">утилизация отбираемых ЗШС</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">0</div>
+            <div class="hero-kpi-lbl">химреагентов и новых отходов</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">99,65%</div>
+            <div class="hero-kpi-lbl">степень осветления воды</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">10/10/80</div>
+            <div class="hero-kpi-lbl">баланс 3 товарных фракций</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВАРИАНТ А: Интерактивная схема ГЗУ -->
+      <div id="heroVisualA" class="hero-visual active">
+        <div class="hud-panel hud-grid-bg">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <span class="tabular" style="font-size:0.78rem;color:#93C5FD;">SCHEMATIC // ВРЕЗКА В ГЗУ БЕЗ ОСТАНОВКИ ТЭС</span>
+            <span class="badge badge-ope">ЗАМКНУТЫЙ ВОДООБОРОТ</span>
+          </div>
+          <svg viewBox="0 0 640 360" width="100%" style="display:block;">
+            <defs>
+              <linearGradient id="pipeGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#334155"/>
+                <stop offset="100%" stop-color="#1E293B"/>
+              </linearGradient>
+            </defs>
+            <!-- Магистральный пульпопровод ГЗУ -->
+            <rect x="20" y="34" width="600" height="32" rx="16" fill="url(#pipeGrad)" stroke="#475569" stroke-width="1.5"/>
+            <line x1="35" y1="50" x2="605" y2="50" stroke="#94A3B8" stroke-width="3" class="flow-line"/>
+            <text x="36" y="24" fill="#CBD5E1" font-size="11" font-family="JetBrains Mono">МАГИСТРАЛЬ ГЗУ ТЭС (Ø900 мм • 100 г/л)</text>
+
+            <!-- Врезка №5 (отбор 10%) -->
+            <path d="M135 66 L135 125 L180 125" fill="none" stroke="#F59E0B" stroke-width="4" class="flow-line"/>
+            <circle cx="135" cy="66" r="7" fill="#F59E0B"/>
+            <text x="26" y="102" fill="#FCD34D" font-size="10.5" font-family="JetBrains Mono">Врезка №5 (Ø300)</text>
+            <text x="26" y="116" fill="#FCD34D" font-size="10.5" font-family="JetBrains Mono">Отбор 10% потока</text>
+
+            <!-- Модуль 1: Угольный -->
+            <rect x="180" y="96" width="128" height="62" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="1.5"/>
+            <text x="192" y="118" fill="#FDE68A" font-size="11" font-weight="700" font-family="JetBrains Mono">МОДУЛЬ 1</text>
+            <text x="192" y="135" fill="#F8FAFC" font-size="11" font-family="Inter">Угольный (M-ARC-1)</text>
+            <text x="192" y="150" fill="#94A3B8" font-size="10" font-family="JetBrains Mono">Выход: 10% (Уголь)</text>
+
+            <!-- Связь М1 -> М2 -->
+            <line x1="308" y1="127" x2="340" y2="127" stroke="#38BDF8" stroke-width="3" class="flow-line"/>
+
+            <!-- Модуль 2: Магнитный -->
+            <rect x="340" y="96" width="132" height="62" rx="10" fill="#1E293B" stroke="#3B82F6" stroke-width="1.5"/>
+            <text x="352" y="118" fill="#93C5FD" font-size="11" font-weight="700" font-family="JetBrains Mono">МОДУЛЬ 2</text>
+            <text x="352" y="135" fill="#F8FAFC" font-size="11" font-family="Inter">Магнитный (5 ступ.)</text>
+            <text x="352" y="150" fill="#94A3B8" font-size="10" font-family="JetBrains Mono">Выход: 10% (ЖК)</text>
+
+            <!-- Связь М2 -> М3 -->
+            <line x1="406" y1="158" x2="406" y2="196" stroke="#38BDF8" stroke-width="3" class="flow-line"/>
+
+            <!-- Модуль 3: Песчаный -->
+            <rect x="340" y="196" width="132" height="62" rx="10" fill="#1E293B" stroke="#10B981" stroke-width="1.5"/>
+            <text x="352" y="218" fill="#6EE7B7" font-size="11" font-weight="700" font-family="JetBrains Mono">МОДУЛЬ 3</text>
+            <text x="352" y="235" fill="#F8FAFC" font-size="11" font-family="Inter">Песчаный (10С-7,5)</text>
+            <text x="352" y="250" fill="#94A3B8" font-size="10" font-family="JetBrains Mono">Выход: 80% (Песок)</text>
+
+            <!-- Возврат осветлённой воды (Врезка 5а) -->
+            <path d="M472 227 L555 227 L555 66" fill="none" stroke="#10B981" stroke-width="4" class="flow-line"/>
+            <circle cx="555" cy="66" r="7" fill="#10B981"/>
+            <text x="486" y="132" fill="#6EE7B7" font-size="10.5" font-family="JetBrains Mono">Врезка №5а</text>
+            <text x="486" y="146" fill="#6EE7B7" font-size="10.5" font-family="JetBrains Mono">Вода ≤350 мг/л</text>
+            <text x="486" y="160" fill="#6EE7B7" font-size="10.5" font-family="JetBrains Mono">(99,65% чистоты)</text>
+
+            <!-- Нижние товарные плашки -->
+            <rect x="24" y="286" width="184" height="58" rx="10" fill="rgba(245,158,11,0.12)" stroke="#F59E0B"/>
+            <text x="38" y="310" fill="#FCD34D" font-size="11.5" font-weight="700">10% Буроугольный конц.</text>
+            <text x="38" y="328" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono">30 тыс. т/год • ГОСТ 32464</text>
+
+            <rect x="226" y="286" width="184" height="58" rx="10" fill="rgba(59,130,246,0.14)" stroke="#3B82F6"/>
+            <text x="240" y="310" fill="#93C5FD" font-size="11.5" font-weight="700">10% Железорудный конц.</text>
+            <text x="240" y="328" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono">30 тыс. т/год • Fe 57–60%</text>
+
+            <rect x="428" y="286" width="188" height="58" rx="10" fill="rgba(16,185,129,0.14)" stroke="#10B981"/>
+            <text x="442" y="310" fill="#6EE7B7" font-size="11.5" font-weight="700">80% Строительный песок</text>
+            <text x="442" y="328" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono">240 тыс. т/год • ГОСТ 25100</text>
+          </svg>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:0.78rem;color:#94A3B8;">
+            <span>Базовая линия: <strong style="color:#fff;">300 тыс. т/год</strong></span>
+            <a href="first-stage.html" style="color:#60A5FA;font-weight:600;">Открыть симулятор мощности →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВАРИАНТ Б: Инженерный HUD с телеметрией -->
+      <div id="heroVisualB" class="hero-visual">
+        <div class="hud-panel hud-grid-bg">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <span class="tabular" style="font-size:0.78rem;color:#6EE7B7;">TELEMETRY HUD // МОДЕЛЬ 300 ТЫС. Т/ГОД</span>
+            <span class="badge badge-nir">НИУ «МЭИ» ВЕРИФИЦИРОВАНО</span>
+          </div>
+          <div class="grid-2" style="gap:12px;">
+            <div class="card-dark" style="padding:14px;">
+              <div style="font-size:0.74rem;color:#94A3B8;" class="tabular">ВХОД ПУЛЬПЫ ГЗУ</div>
+              <div style="font-size:1.4rem;font-weight:800;color:#fff;margin-top:4px;" class="tabular">100 000 мг/л</div>
+              <div style="font-size:0.76rem;color:#FCD34D;margin-top:4px;">Отбор 10% без остановки ТЭС</div>
+            </div>
+            <div class="card-dark" style="padding:14px;">
+              <div style="font-size:0.74rem;color:#94A3B8;" class="tabular">ВОЗВРАТ ВОДЫ В ГЗУ</div>
+              <div style="font-size:1.4rem;font-weight:800;color:#6EE7B7;margin-top:4px;" class="tabular">≤ 350 мг/л</div>
+              <div style="font-size:0.76rem;color:#6EE7B7;margin-top:4px;">Осветление 99,65% • 0 реагентов</div>
+            </div>
+          </div>
+
+          <div class="hud-meter-row">
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;">
+                <span>Песчаный грунт (алюмосиликатный)</span>
+                <span class="tabular" style="color:#6EE7B7;">80% • 240 тыс. т/год</span>
+              </div>
+              <div class="hud-meter-bar"><div class="hud-meter-fill" style="width:80%;background:linear-gradient(90deg,#059669,#34D399);"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;">
+                <span>Буроугольный концентрат (0–6 мм)</span>
+                <span class="tabular" style="color:#FCD34D;">10% • 30 тыс. т/год</span>
+              </div>
+              <div class="hud-meter-bar"><div class="hud-meter-fill" style="width:10%;background:#F59E0B;"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;">
+                <span>Железорудный концентрат (Fe 57–60%)</span>
+                <span class="tabular" style="color:#93C5FD;">10% • 30 тыс. т/год</span>
+              </div>
+              <div class="hud-meter-bar"><div class="hud-meter-fill" style="width:10%;background:#3B82F6;"></div></div>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;padding:12px 14px;border-radius:10px;background:rgba(30,64,175,0.2);border:1px solid rgba(59,130,246,0.35);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:0.8rem;color:#DBEAFE;">Золоотвал — не отход, а склад ценного сырья (патенты № 2810527, № 234081)</span>
+            <a href="first-stage.html" class="btn btn-primary" style="padding:7px 12px;font-size:0.78rem;white-space:nowrap;">Модули 1–3</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Блок отстройки -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Позиционирование</span>
+      <h2>Инжиниринговый оператор полного цикла, а не маркетплейс</h2>
+      <p class="lead">«Экометт-Луч» не является биржей отходов или справочником. Мы инвестируем, проектируем, строим и эксплуатируем перерабатывающие комплексы, закрывая проблему накопления ЗШО «под ключ».</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="badge badge-nir" style="margin-bottom:12px;">Модель BOO / СП</div>
+        <h3>Без капитальных затрат станции</h3>
+        <p style="color:var(--text-muted);margin-top:8px;font-size:0.93rem;">Инвестируем в строительство модульного комплекса и берём на себя технологию, эксплуатацию и сбыт сертифицированных фракций.</p>
+      </div>
+      <div class="card">
+        <div class="badge badge-invest" style="margin-bottom:12px;">Экономия 5–10 млрд ₽</div>
+        <h3>Исключение новых дамб и НВОС</h3>
+        <p style="color:var(--text-muted);margin-top:8px;font-size:0.93rem;">Отбор пульпы из действующего ГЗУ продлевает ресурс золоотвала и снимает необходимость строительства дорогостоящих дамб наращивания.</p>
+      </div>
+      <div class="card">
+        <div class="badge badge-ope" style="margin-bottom:12px;">Каскадная самоокупаемость</div>
+        <h3>100% переработка в 2 передела</h3>
+        <p style="color:var(--text-muted);margin-top:8px;font-size:0.93rem;">Фракции 1-го передела (уголь, ЖК, песок) монетизируются напрямую или уходят в продукты высокой добавленной стоимости 2-го передела.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 опоры бизнеса -->
+<section class="section" style="background:var(--surface-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Архитектура бизнеса</span>
+      <h2>Три опоры технологической платформы</h2>
+    </div>
+    <div class="grid-3">
+      <a href="objects.html" class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="tabular" style="font-size:0.8rem;color:var(--blue);font-weight:700;">01 // ГЕОГРАФИЯ И ПЛОЩАДКИ</span>
+          <h3 style="margin-top:8px;">Объекты (ТЭС / ГРЭС / держатели)</h3>
+          <p style="color:var(--text-muted);margin-top:10px;font-size:0.92rem;">От Приморской ГРЭС (ОПЭ 300 тыс. т/год) до объектов НИР и перечня Совета Федерации. Интерактивная карта и схема подключения.</p>
+        </div>
+        <div style="margin-top:18px;font-weight:700;color:var(--blue);font-size:0.9rem;">Перейти к карте объектов →</div>
+      </a>
+      <a href="first-stage.html" class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="tabular" style="font-size:0.8rem;color:var(--emerald);font-weight:700;">02 // РАЗДЕЛЕНИЕ ЗШС</span>
+          <h3 style="margin-top:8px;">Первый передел (10 / 10 / 80)</h3>
+          <p style="color:var(--text-muted);margin-top:10px;font-size:0.92rem;">Три безреагентных модуля (Угольный, Магнитный, Песчаный) + калькулятор мощности и интерактивная обвязка оборудования.</p>
+        </div>
+        <div style="margin-top:18px;font-weight:700;color:var(--emerald);font-size:0.9rem;">Открыть симулятор передела →</div>
+      </a>
+      <a href="second-stage.html" class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <span class="tabular" style="font-size:0.8rem;color:var(--amber);font-weight:700;">03 // ПРОДУКТЫ И УСЛУГИ</span>
+          <h3 style="margin-top:8px;">Второй передел</h3>
+          <p style="color:var(--text-muted);margin-top:10px;font-size:0.92rem;">Собственные продукты (брикеты, гуматы, утяжелители, ферросплавы, газобетон) и услуги («Грунтобетон», инжиниринг BOO/СП).</p>
+        </div>
+        <div style="margin-top:18px;font-weight:700;color:var(--amber);font-size:0.9rem;">Смотреть каталог и Sankey →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Стратегический масштаб 2035 -->
+<section class="section">
+  <div class="container">
+    <div class="hud-panel">
+      <div class="grid-4" style="align-items:center;">
+        <div>
+          <span class="eyebrow">Горизонт до 2035 года</span>
+          <h2 style="color:#fff;margin-bottom:6px;">Стратегический масштаб РФ</h2>
+          <p style="font-size:0.86rem;color:#94A3B8;">Вклад в Указ Президента РФ № 309, РП РФ № 1557-р и Энергостратегию до 2050 г.</p>
+        </div>
+        <div class="card-dark" style="text-align:center;">
+          <div class="tabular" style="font-size:2.1rem;font-weight:800;color:#60A5FA;">90</div>
+          <div style="font-size:0.84rem;color:#CBD5E1;margin-top:4px;">действующих угольных ТЭС</div>
+        </div>
+        <div class="card-dark" style="text-align:center;">
+          <div class="tabular" style="font-size:2.1rem;font-weight:800;color:#6EE7B7;">100</div>
+          <div style="font-size:0.84rem;color:#CBD5E1;margin-top:4px;">исторических золоотвалов</div>
+        </div>
+        <div class="card-dark" style="text-align:center;">
+          <div class="tabular" style="font-size:2.1rem;font-weight:800;color:#FCD34D;">10 млн</div>
+          <div style="font-size:0.84rem;color:#CBD5E1;margin-top:4px;">тонн ЗШО в год</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- B2B Форма аудита -->
+<section class="section section-dark" id="audit-form">
+  <div class="container">
+    <div class="grid-2" style="align-items:start;">
+      <div>
+        <span class="eyebrow">Для владельцев ТЭС, ГРЭС и отвалов</span>
+        <h2>Запрос на технологический аудит объекта</h2>
+        <p class="lead" style="margin-top:12px;">Оставьте параметры площадки — инженеры «Экометт-Луч» оценят состав ЗШО/ЗШС, схему врезки в ГЗУ и экономику комплекса по модели BOO / СП.</p>
+        <ul style="margin-top:24px;display:grid;gap:12px;list-style:none;color:#CBD5E1;font-size:0.93rem;">
+          <li>✓ Шаг 1: Экспресс-аудит и отбор проб (НИР)</li>
+          <li>✓ Шаг 2: Адаптация ТЗ и НИОКР под характеристики топлива</li>
+          <li>✓ Шаг 3: Проектирование и строительство модулей 1–3 (BOO / СП)</li>
+          <li>✓ Шаг 4: Операционное управление и сбыт 100% фракций</li>
+        </ul>
+      </div>
+      <form class="card-dark" onsubmit="return handleB2BFormSubmit(this, 'Аудит объекта');">
+        <div class="form-group">
+          <label>Имя и должность</label>
+          <input type="text" name="Имя и должность" class="form-control" placeholder="Например: Главный инженер" required>
+        </div>
+        <div class="form-group">
+          <label>Компания / Станция / Площадка</label>
+          <input type="text" name="Объект" class="form-control" placeholder="Наименование ТЭС, ГРЭС или отвала" required>
+        </div>
+        <div class="grid-2" style="gap:12px;">
+          <div class="form-group">
+            <label>Телефон или WhatsApp</label>
+            <input type="tel" name="Телефон" class="form-control" placeholder="+7 (___) ___-__-__" required>
+          </div>
+          <div class="form-group">
+            <label>Корпоративный Email</label>
+            <input type="email" name="Email" class="form-control" placeholder="name@company.ru">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Ориентировочный объём накопления / образования ЗШО</label>
+          <input type="text" name="Объём ЗШО" class="form-control" placeholder="Например: 500 тыс. т/год, накоплено 12 млн т">
+        </div>
+        <label class="consent-check">
+          <input type="checkbox" name="consent" required checked>
+          <span>Согласен на обработку персональных данных в соответствии с 152-ФЗ РФ.</span>
+        </label>
+        <button type="submit" class="btn btn-emerald" style="width:100%;">Отправить запрос на аудит</button>
+        <div class="form-result"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-title">ООО «Экометт-Луч»</div>
+        <p style="font-size:0.86rem;line-height:1.6;">Специализированный технологический и инжиниринговый оператор глубокой безотходной переработки ЗШС.</p>
+        <p style="font-size:0.8rem;margin-top:10px;color:#64748B;">Патент на изобретение № 2810527 • Патент на полезную модель № 234081 • Заключение НИУ «МЭИ» № 2116250</p>
+      </div>
+      <div>
+        <div class="footer-title">Разделы</div>
+        <ul class="footer-links">
+          <li><a href="objects.html">Объекты ТЭС / ГРЭС</a></li>
+          <li><a href="first-stage.html">Первый передел</a></li>
+          <li><a href="second-stage.html">Второй передел</a></li>
+          <li><a href="news.html">Новости и пресс-центр</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Контакты</div>
+        <ul class="footer-links">
+          <li>143900, Московская обл., г. Балашиха, пр. Ленина, д. 25</li>
+          <li><a href="tel:+74955257592">+7 (495) 525-75-92</a> • <a href="mailto:info@ecomett.ru">info@ecomett.ru</a></li>
+          <li>Филиал (пгт Лучегорск): <a href="tel:+79243363315">+7 (924) 336-33-15</a> • <a href="mailto:rsa@ecomett.ru">rsa@ecomett.ru</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ООО «Экометт-Луч» • Прототип для согласования архитектуры</span>
+      <span>Размещение: российский хостинг • 152-ФЗ</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+  function switchHero(variant, btn) {
+    document.querySelectorAll('.hero-switch-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('heroVisualA').classList.toggle('active', variant === 'A');
+    document.getElementById('heroVisualB').classList.toggle('active', variant === 'B');
+  }
+</script>
+</body>
+</html>

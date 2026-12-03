@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новости, события и мониторинг ЭЗЦ — ООО «Экометт-Луч»</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="proto-bar">
+  <div class="container proto-bar-inner">
+    <span><strong>ИНТЕРАКТИВНЫЙ ПРОТОТИП v1.1</strong> — Лента ниже подключена к реальной базе <code>library.json</code> (2479 записей в источнике).</span>
+    <span><a href="survey.html">Перейти в опросник →</a></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand"><span class="brand-mark">ЭМЛ</span><span>ЭКОМЕТТ-ЛУЧ</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about.html">О компании</a></li>
+      <li><a href="objects.html">Объекты ТЭС/ГРЭС</a></li>
+      <li><a href="first-stage.html">Первый передел</a></li>
+      <li><a href="second-stage.html">Второй передел</a></li>
+      <li><a href="news.html">Новости</a></li>
+      <li><a href="survey.html">Опросник</a></li>
+    </ul>
+    <div class="header-actions">
+      <a href="login.html" class="btn-portal">Закрытый контур</a>
+      <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="section-dark section-sm">
+  <div class="container">
+    <span class="eyebrow">Доска событий и отраслевой мониторинг ЭЗЦ</span>
+    <h1>Новости, приказы, протоколы и события «Экометт-Луч»</h1>
+    <p class="lead" style="margin-top:8px;max-width:820px;">Единая лента корпоративных мероприятий, нормативных документов и автоматического мониторинга экономики замкнутого цикла (`ezc_parser_v2.py`).</p>
+  </div>
+</section>
+
+<!-- Корпоративная доска событий и приказов -->
+<section class="section-sm" style="background:var(--surface-alt);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:20px;">
+      <span class="eyebrow">В жизни компании</span>
+      <h2>Ключевые протоколы, заседания и публикации</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="badge badge-ope">ПРОТОКОЛ СОВЕТА ФЕДЕРАЦИИ</span>
+        <h3 style="margin-top:10px;">Решение № 3.6-01/3143@ от 28.07.2023</h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin-top:8px;">Включение Приморской ГРЭС, Артёмовской ТЭЦ, Владивостокской ТЭЦ-2 и Северской ТЭЦ в перечень объектов высокого передела ЗШО.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-nir">МЕЖВЕДОМСТВЕННАЯ ГРУППА</span>
+        <h3 style="margin-top:10px;">Приказ МинЖКХ РС(Я) № 261-ОД</h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin-top:8px;">Работа по ЗШО Нерюнгринской ГРЭС и Чульманской ТЭЦ (14+ млн т) в рамках региональной программы Республики Саха (Якутия).</p>
+      </article>
+      <article class="card">
+        <span class="badge badge-invest">НАУЧНАЯ ПУБЛИКАЦИЯ • НИУ «МЭИ»</span>
+        <h3 style="margin-top:10px;">Журнал «Теплоэнергетика», № 6 (2024)</h3>
+        <p style="color:var(--text-muted);font-size:0.88rem;margin-top:8px;">Совместная публикация с экспертами НИУ «МЭИ» по безотходной технологии разделения ЗШС и возврату осветлённой воды.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Живая лента из library.json -->
+<section class="section">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+      <div>
+        <span class="eyebrow">Автоматический мониторинг (library.json)</span>
+        <h2 style="margin-bottom:4px;">Отраслевая повестка ЭЗЦ и ТЭК</h2>
+      </div>
+      <input type="search" id="newsSearch" class="form-control" style="max-width:300px;" placeholder="Поиск по заголовкам и тегам..." oninput="renderNews()">
+    </div>
+
+    <div class="filter-bar" id="newsFilters">
+      <button class="filter-pill active" onclick="setNewsSource('all', this)">Все источники (топ-24)</button>
+      <button class="filter-pill" onclick="setNewsSource('РЭО', this)">РЭО</button>
+      <button class="filter-pill" onclick="setNewsSource('ИНФРАГРИН', this)">ИНФРАГРИН</button>
+      <button class="filter-pill" onclick="setNewsSource('Ведомости', this)">Ведомости / СМИ</button>
+      <button class="filter-pill" onclick="setNewsSource('Правительство', this)">Правительство РФ</button>
+    </div>
+
+    <div class="grid-2" id="newsGrid"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© ООО «Экометт-Луч» • Демонстрация интеграции с парсер. ЭЗЦ</span>
+      <span>Следующий этап: тонкая настройка ezc_parser_v2.py (1 раз/час)</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script src="assets/news-data.js"></script>
+<script>
+  let currentSourceFilter = 'all';
+  function setNewsSource(src, btn) {
+    currentSourceFilter = src;
+    document.querySelectorAll('#newsFilters .filter-pill').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderNews();
+  }
+  function renderNews() {
+    const q = (document.getElementById('newsSearch').value || '').toLowerCase();
+    const list = (window.EML_LIBRARY_NEWS || []).filter(item => {
+      const matchSrc = currentSourceFilter === 'all' || (item.source || '').includes(currentSourceFilter);
+      const hay = ((item.title || '') + ' ' + (item.summary || '') + ' ' + (item.source || '')).toLowerCase();
+      return matchSrc && (!q || hay.includes(q));
+    });
+    const grid = document.getElementById('newsGrid');
+    if (!list.length) {
+      grid.innerHTML = '<div class="card">По выбранному фильтру записей не найдено.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(item => `
+      <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="badge badge-ope">${item.priority_label || 'МАТЕРИАЛ'} • ${item.pct || 0}%</span>
+            <span class="tabular" style="font-size:0.76rem;color:var(--text-muted);">${item.date || ''} • ${item.domain || ''}</span>
+          </div>
+          <h3 style="font-size:1.02rem;">${item.title}</h3>
+          <p style="color:var(--text-muted);font-size:0.86rem;margin-top:8px;">${item.summary || ''}</p>
+        </div>
+        <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:0.76rem;color:var(--text-muted);">${item.source || ''}</span>
+          <a href="${item.link}" target="_blank" rel="noopener" style="font-size:0.84rem;font-weight:700;color:var(--blue);">Источник →</a>
+        </div>
+      </article>
+    `).join('');
+  }
+  renderNews();
+</script>
+</body>
+</html>
