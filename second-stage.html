@@ -27,6 +27,7 @@
       <li><a href="objects.html">Объекты</a></li>
       <li><a href="first-stage.html">Первый передел</a></li>
       <li><a href="second-stage.html">Второй передел</a></li>
+      <li><a href="services.html">Услуги</a></li>
       <li><a href="news.html">Новости</a></li>
       <li><a href="about.html#contacts">Контакты</a></li>
     </ul>
@@ -165,37 +166,34 @@
   </div>
 </section>
 
-<!-- Секция Б: Услуги -->
+<!-- Секция Б: Экспортный потенциал -->
 <section class="section" style="background:var(--surface-alt);border-top:1px solid var(--border);">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">Секция Б • Услуги 2-го передела</span>
-      <h2>Промышленные услуги и инжиниринг</h2>
+      <span class="eyebrow">Внешнеэкономическое направление • АТР и СНГ</span>
+      <h2>Экспорт продукции 1-го и 2-го переделов</h2>
+      <p class="lead">Все три базовые фракции (железорудный концентрат, буроугольный концентрат/брикеты и алюмосиликатный песок/продукция на его основе) обладают подтверждёнными ГОСТами и экспортным потенциалом. Близость Приморской ГРЭС к границе с КНР и портам Приморского края обеспечивает минимальное логистическое плечо.</p>
     </div>
-    <div class="grid-2">
-      <article class="card">
-        <span class="badge badge-ope">ПРОМЫШЛЕННАЯ ЭКСПЛУАТАЦИЯ</span>
-        <h3 style="margin-top:10px;">Строительство дорог по технологии «Грунтобетон»</h3>
-        <div class="stage-tracker">
-          <span class="stage-step done">НИОКР</span>
-          <span class="stage-step done">Инвестпроект</span>
-          <span class="stage-step active">Промэксплуатация</span>
-        </div>
-        <p style="color:var(--text-muted);font-size:0.92rem;">Стабилизация песчаного грунта из ЗШО минеральными вяжущими (цемент, известь, модификаторы). <strong>Подтверждённый опыт:</strong> построена технологическая автодорога на Лучегорском угольном разрезе под нагрузку 400-тонных самосвалов БЕЛАЗ.</p>
-        <button class="btn btn-emerald" style="margin-top:16px;" onclick="openLeadModal('Услуга: Дороги «Грунтобетон»')">Заказать расчёт дороги</button>
-      </article>
-
-      <article class="card">
-        <span class="badge badge-ope">ПРОМЭКСПЛУАТАЦИЯ / ИНВЕСТПРОЕКТЫ</span>
-        <h3 style="margin-top:10px;">Инжиниринг и создание комплексов «под ключ» (BOO / СП)</h3>
-        <div class="stage-tracker">
-          <span class="stage-step done">Аудит/НИР</span>
-          <span class="stage-step done">НИОКР</span>
-          <span class="stage-step active">Строительство и BOO</span>
-        </div>
-        <p style="color:var(--text-muted);font-size:0.92rem;">Предпроектное обследование ЗШО, проведение НИОКР, привязка модульного комплекса к системе ГЗУ станции, строительство и операционное управление.</p>
-        <button class="btn btn-primary" style="margin-top:16px;" onclick="openLeadModal('Услуга: Инжиниринг BOO/СП')">Запросить аудит объекта</button>
-      </article>
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge badge-nir">ЭКСПОРТ • МЕТАЛЛУРГИЯ И ЦЕМЕНТ</span>
+        <h3 style="margin-top:10px;">Железорудный концентрат</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:8px;">Fe 57–60% (Fe₂O₃ 75,11%), влажность 1,4%, тонкость &lt;0,63 мм. Поставки металлургическим и цементным предприятиям стран АТР.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-invest">ЭКСПОРТ • ЭНЕРГЕТИКА</span>
+        <h3 style="margin-top:10px;">Буроугольный концентрат и брикеты</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:8px;">Топливные брикеты высокой калорийности (до 4 500 ккал/кг) и концентрат 0–6 мм для коммунальной и промышленной генерации.</p>
+      </div>
+      <div class="card">
+        <span class="badge badge-ope">ЭКСПОРТ • СТРОЙИНДУСТРИЯ</span>
+        <h3 style="margin-top:10px;">Песчаный грунт и газобетон</h3>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:8px;">Очищенный алюмосиликатный песок (ГОСТ 25100-2020) и готовые стеновые блоки для инфраструктурных и строительных проектов.</p>
+      </div>
+    </div>
+    <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="openLeadModal('Экспорт продукции (уточнить условия)')">Запросить экспортные условия</button>
+      <a href="services.html" class="btn btn-outline">Перейти в раздел «Услуги» →</a>
     </div>
   </div>
 </section>
@@ -220,6 +218,7 @@
           <option>Компоненты для ферросплавов</option>
           <option>Услуга: Дороги «Грунтобетон»</option>
           <option>Услуга: Инжиниринг BOO/СП</option>
+          <option>Экспорт продукции (уточнить условия)</option>
         </select>
       </div>
       <div class="form-group"><label>Плановый объём</label><input name="Плановый объём" class="form-control" placeholder="Например: 20 тыс. т/год или 5 км дороги"></div>

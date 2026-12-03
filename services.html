@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Услуги — ООО «Экометт-Луч»</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<div class="proto-bar">
+  <div class="container proto-bar-inner">
+    <span><strong>ИНТЕРАКТИВНЫЙ ПРОТОТИП v1.1</strong> — Отдельный раздел промышленных и инжиниринговых услуг.</span>
+    <span><a href="review.html">Моделирование прототипа сайта ЭМЛ →</a></span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand"><span class="brand-mark">ЭМЛ</span><span>ЭКОМЕТТ-ЛУЧ</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about.html">О компании</a></li>
+      <li><a href="objects.html">Объекты</a></li>
+      <li><a href="first-stage.html">Первый передел</a></li>
+      <li><a href="second-stage.html">Второй передел</a></li>
+      <li><a href="services.html">Услуги</a></li>
+      <li><a href="news.html">Новости</a></li>
+      <li><a href="about.html#contacts">Контакты</a></li>
+    </ul>
+    <div class="header-actions">
+      <a href="login.html" class="btn-portal">Закрытый контур</a>
+      <button class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="section-dark section-sm">
+  <div class="container">
+    <span class="eyebrow">Промышленный инжиниринг и подряд</span>
+    <h1>Услуги ООО «Экометт-Луч»</h1>
+    <p class="lead" style="margin-top:10px;max-width:820px;">Полный цикл технологических услуг: от обследования золоотвалов и подготовки к НИОКР до строительства сверхпрочных технических дорог по технологии «Грунтобетон» и запуска комплексов переработки «под ключ».</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2">
+      <article class="card">
+        <span class="badge badge-ope">ПРОМЫШЛЕННАЯ ЭКСПЛУАТАЦИЯ</span>
+        <h3 style="margin-top:12px;">Строительство технических и карьерных дорог («Грунтобетон»)</h3>
+        <div class="stage-tracker">
+          <span class="stage-step done">НИОКР</span>
+          <span class="stage-step done">Инвестпроект</span>
+          <span class="stage-step active">Промэксплуатация</span>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.92rem;">Стабилизация и укрепление песчаного грунта из ЗШО минеральными вяжущими (цемент, известь, модификаторы) с формированием монолитного дорожного основания. <strong>Подтверждённый опыт:</strong> построена технологическая автодорога на Лучегорском угольном разрезе под нагрузку 400-тонных самосвалов БЕЛАЗ.</p>
+        <button class="btn btn-emerald" style="margin-top:16px;" onclick="openLeadModal('Строительство технических дорог (Грунтобетон)')">Заказать расчёт дороги</button>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-ope">ПРОМЭКСПЛУАТАЦИЯ / BOO • СП</span>
+        <h3 style="margin-top:12px;">Проектирование и строительство комплексов переработки «под ключ»</h3>
+        <div class="stage-tracker">
+          <span class="stage-step done">Аудит</span>
+          <span class="stage-step done">НИОКР</span>
+          <span class="stage-step active">Строительство и BOO</span>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.92rem;">Привязка модульных установок к действующему пульпопроводу ГЗУ без остановки ТЭС (врезки № 5 и № 5а, замкнутый водооборот), монтаж, пусконаладка и операционное управление со сбытом 100% фракций.</p>
+        <button class="btn btn-primary" style="margin-top:16px;" onclick="openLeadModal('Комплекс переработки под ключ (BOO / СП)')">Обсудить проект</button>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-nir">ЭТАП 1 • НИР И ОБСЛЕДОВАНИЕ</span>
+        <h3 style="margin-top:12px;">Технологический аудит площадки и отбор проб</h3>
+        <p style="color:var(--text-muted);font-size:0.92rem;margin-top:8px;">Выездное обследование золоотвала и системы ГЗУ, отбор представительных проб, химический и гранулометрический анализ (включая определение содержания угля, Fe₂O₃ и алюмосиликатной части), оценка экономики переработки.</p>
+        <button class="btn btn-outline" style="margin-top:16px;" onclick="openLeadModal('Технологический аудит площадки')">Заказать аудит площадки</button>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-nir">ЭТАП 2 • ПОДГОТОВКА К НИОКР</span>
+        <h3 style="margin-top:12px;">Подготовка к НИОКР и адаптация технического задания</h3>
+        <p style="color:var(--text-muted);font-size:0.92rem;margin-top:8px;">Разработка и адаптация типового ТЗ на проведение НИОКР под характеристики углей и шлаков конкретной станции, лабораторное тестирование режимов сепарации и подготовка обоснования инвестиций.</p>
+        <button class="btn btn-outline" style="margin-top:16px;" onclick="openLeadModal('Подготовка к НИОКР и адаптация ТЗ')">Запросить подготовку ТЗ</button>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-invest">ЭКОЛОГИЧЕСКИЙ ПОДРЯД</span>
+        <h3 style="margin-top:12px;">Рекультивация нарушенных земель и пересыпка полигонов</h3>
+        <p style="color:var(--text-muted);font-size:0.92rem;margin-top:8px;">Применение очищенного от органики и магнитных примесей песчаного грунта (ГОСТ 25100-2020) и гуминовых составов для рекультивации карьеров, золоотвалов и пересыпки полигонов ТКО.</p>
+        <button class="btn btn-outline" style="margin-top:16px;" onclick="openLeadModal('Рекультивация и пересыпка полигонов')">Запросить консультацию</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Модальное окно -->
+<div class="modal-backdrop" id="leadModalBackdrop">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeLeadModal()">×</button>
+    <h3>Запрос на услугу</h3>
+    <form style="margin-top:16px;" onsubmit="return handleB2BFormSubmit(this, 'Услуги ЭМЛ');">
+      <div class="form-group"><label>Имя</label><input name="Имя" class="form-control" required></div>
+      <div class="form-group"><label>Компания / Станция</label><input name="Компания" class="form-control" required></div>
+      <div class="form-group"><label>Телефон / Email</label><input name="Контакт" class="form-control" required></div>
+      <div class="form-group">
+        <label>Интересующая услуга</label>
+        <select name="Услуга" id="modalProductSelect" class="form-control">
+          <option>Строительство технических дорог (Грунтобетон)</option>
+          <option>Комплекс переработки под ключ (BOO / СП)</option>
+          <option>Технологический аудит площадки</option>
+          <option>Подготовка к НИОКР и адаптация ТЗ</option>
+          <option>Рекультивация и пересыпка полигонов</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Параметры объекта / объём</label><input name="Параметры" class="form-control" placeholder="Например: длина дороги, объём отвала"></div>
+      <label class="consent-check"><input type="checkbox" name="consent" required checked><span>Согласен на обработку персональных данных (152-ФЗ РФ).</span></label>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Отправить запрос</button>
+      <div class="form-result"></div>
+    </form>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© ООО «Экометт-Луч» • Раздел «Услуги»</span>
+      <span><a href="about.html#contacts" style="color:#6EE7B7;">Контакты →</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
