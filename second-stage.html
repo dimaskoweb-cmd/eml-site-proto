@@ -52,46 +52,55 @@
       </div>
       <div class="svg-scroll-hint">← Прокрутите граф влево/вправо →</div>
       <div class="svg-scroll-wrap">
-      <svg viewBox="0 0 880 280" width="100%" style="display:block;">
+      <svg viewBox="0 0 880 326" width="100%" style="display:block;">
         <!-- Левые узлы (1-й передел) -->
         <rect x="16" y="24" width="210" height="58" rx="10" fill="rgba(245,158,11,0.18)" stroke="#F59E0B"/>
         <text x="30" y="48" fill="#FDE68A" font-size="12" font-weight="700">Буроугольный концентрат</text>
         <text x="30" y="66" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono">10% • Фракция 0–6 мм</text>
 
-        <rect x="16" y="110" width="210" height="58" rx="10" fill="rgba(59,130,246,0.18)" stroke="#3B82F6"/>
-        <text x="30" y="134" fill="#93C5FD" font-size="12" font-weight="700">Железорудный концентрат</text>
-        <text x="30" y="152" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono">10% • Fe 57–60%</text>
+        <rect x="16" y="114" width="210" height="58" rx="10" fill="rgba(59,130,246,0.18)" stroke="#3B82F6"/>
+        <text x="30" y="138" fill="#93C5FD" font-size="12" font-weight="700">Железорудный концентрат</text>
+        <text x="30" y="156" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono">10% • Fe 57–60%</text>
 
-        <rect x="16" y="196" width="210" height="58" rx="10" fill="rgba(16,185,129,0.18)" stroke="#10B981"/>
-        <text x="30" y="220" fill="#6EE7B7" font-size="12" font-weight="700">Песчаный грунт (песок)</text>
-        <text x="30" y="238" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono">80% • Алюмосиликат</text>
+        <rect x="16" y="204" width="210" height="58" rx="10" fill="rgba(16,185,129,0.18)" stroke="#10B981"/>
+        <text x="30" y="228" fill="#6EE7B7" font-size="12" font-weight="700">Песчаный грунт (песок)</text>
+        <text x="30" y="246" fill="#CBD5E1" font-size="10.5" font-family="JetBrains Mono">80% • Алюмосиликат</text>
 
-        <!-- Кривые потоки -->
-        <path class="sankey-link" d="M226,45 C420,45 450,32 630,32" fill="none" stroke="#F59E0B" stroke-width="7" stroke-opacity="0.72"/>
-        <path class="sankey-link" d="M226,62 C420,62 450,74 630,74" fill="none" stroke="#F59E0B" stroke-width="5" stroke-opacity="0.55"/>
-        <path class="sankey-link" d="M226,130 C420,130 450,116 630,116" fill="none" stroke="#3B82F6" stroke-width="6" stroke-opacity="0.65"/>
-        <path class="sankey-link" d="M226,150 C420,150 450,158 630,158" fill="none" stroke="#3B82F6" stroke-width="6" stroke-opacity="0.65"/>
-        <path class="sankey-link" d="M226,214 C420,214 450,200 630,200" fill="none" stroke="#10B981" stroke-width="7" stroke-opacity="0.7"/>
-        <path class="sankey-link" d="M226,236 C420,236 450,244 630,244" fill="none" stroke="#10B981" stroke-width="9" stroke-opacity="0.82"/>
+        <!-- Кривые потоки во 2-й передел -->
+        <path class="sankey-link" d="M226,42 C420,42 450,30 630,30" fill="none" stroke="#F59E0B" stroke-width="7" stroke-opacity="0.72"/>
+        <path class="sankey-link" d="M226,56 C420,56 450,70 630,70" fill="none" stroke="#F59E0B" stroke-width="5" stroke-opacity="0.55"/>
+        <path class="sankey-link" d="M226,132 C420,132 450,110 630,110" fill="none" stroke="#3B82F6" stroke-width="6" stroke-opacity="0.65"/>
+        <path class="sankey-link" d="M226,148 C420,148 450,150 630,150" fill="none" stroke="#3B82F6" stroke-width="6" stroke-opacity="0.65"/>
+        <path class="sankey-link" d="M226,220 C420,220 450,190 630,190" fill="none" stroke="#10B981" stroke-width="7" stroke-opacity="0.7"/>
+        <path class="sankey-link" d="M226,238 C420,238 450,232 630,232" fill="none" stroke="#10B981" stroke-width="8" stroke-opacity="0.82"/>
 
-        <!-- Правые узлы (2-й передел) -->
-        <rect x="630" y="14" width="234" height="34" rx="8" fill="#1E293B" stroke="#F59E0B"/>
-        <text x="642" y="35" fill="#FDE68A" font-size="11.5" font-weight="700">1. Буроугольные брикеты (ОПЭ)</text>
+        <!-- Потоки на Экспорт (все 3 продукта) -->
+        <path class="sankey-link" d="M226,72 C390,72 440,282 630,282" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="6 4" stroke-opacity="0.75"/>
+        <path class="sankey-link" d="M226,162 C390,162 440,290 630,290" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="6 4" stroke-opacity="0.75"/>
+        <path class="sankey-link" d="M226,252 C390,252 440,298 630,298" fill="none" stroke="#38BDF8" stroke-width="4" stroke-dasharray="6 4" stroke-opacity="0.75"/>
 
-        <rect x="630" y="56" width="234" height="34" rx="8" fill="#1E293B" stroke="#475569"/>
-        <text x="642" y="77" fill="#E2E8F0" font-size="11.5">2. Гуминовые удобрения и воск</text>
+        <!-- Правые узлы (2-й передел и Экспорт) -->
+        <rect x="630" y="12" width="234" height="34" rx="8" fill="#1E293B" stroke="#F59E0B"/>
+        <text x="642" y="33" fill="#FDE68A" font-size="11.5" font-weight="700">1. Буроугольные брикеты (ОПЭ)</text>
 
-        <rect x="630" y="98" width="234" height="34" rx="8" fill="#1E293B" stroke="#475569"/>
-        <text x="642" y="119" fill="#E2E8F0" font-size="11.5">3. Магнетитовые утяжелители</text>
+        <rect x="630" y="52" width="234" height="34" rx="8" fill="#1E293B" stroke="#475569"/>
+        <text x="642" y="73" fill="#E2E8F0" font-size="11.5">2. Гуминовые удобрения и воск</text>
 
-        <rect x="630" y="140" width="234" height="34" rx="8" fill="#1E293B" stroke="#475569"/>
-        <text x="642" y="161" fill="#E2E8F0" font-size="11.5">4. Ферросплавы / металлургия</text>
+        <rect x="630" y="92" width="234" height="34" rx="8" fill="#1E293B" stroke="#475569"/>
+        <text x="642" y="113" fill="#E2E8F0" font-size="11.5">3. Магнетитовые утяжелители</text>
 
-        <rect x="630" y="182" width="234" height="34" rx="8" fill="#1E293B" stroke="#3B82F6"/>
-        <text x="642" y="203" fill="#93C5FD" font-size="11.5" font-weight="700">5. Автоклавный газобетон</text>
+        <rect x="630" y="132" width="234" height="34" rx="8" fill="#1E293B" stroke="#475569"/>
+        <text x="642" y="153" fill="#E2E8F0" font-size="11.5">4. Ферросплавы / металлургия</text>
 
-        <rect x="630" y="224" width="234" height="38" rx="8" fill="rgba(16,185,129,0.22)" stroke="#10B981"/>
-        <text x="642" y="247" fill="#6EE7B7" font-size="11.5" font-weight="700">★ Услуга: Дороги «Грунтобетон»</text>
+        <rect x="630" y="172" width="234" height="34" rx="8" fill="#1E293B" stroke="#3B82F6"/>
+        <text x="642" y="193" fill="#93C5FD" font-size="11.5" font-weight="700">5. Автоклавный газобетон</text>
+
+        <rect x="630" y="212" width="234" height="36" rx="8" fill="rgba(16,185,129,0.22)" stroke="#10B981"/>
+        <text x="642" y="234" fill="#6EE7B7" font-size="11.5" font-weight="700">★ Услуга: Дороги «Грунтобетон»</text>
+
+        <rect x="630" y="264" width="234" height="46" rx="8" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" stroke-width="1.5"/>
+        <text x="642" y="284" fill="#7DD3FC" font-size="11.5" font-weight="800">★ ЭКСПОРТ (АТР и СНГ)</text>
+        <text x="642" y="300" fill="#CBD5E1" font-size="10" font-family="JetBrains Mono">Все 3 базовых продукта + передел</text>
       </svg>
       </div>
     </div>

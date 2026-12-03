@@ -38,7 +38,7 @@
 
 <main class="review-wrap">
   <div class="review-card" style="background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;border:none;">
-    <span class="eyebrow">Раунд 1 • Согласование архитектуры</span>
+    <span class="eyebrow">Раунд 2 • Согласование архитектуры</span>
     <h1 style="font-size:1.55rem;">Окно комментариев и правок для собственника</h1>
     <p style="font-size:0.9rem;color:#CBD5E1;margin-top:8px;">
       Пройдите по 6 экранам прототипа, ответьте на короткие вопросы ниже и напишите в главном окне, что добавить, убрать или изменить. После отправки запустится 60-минутный таймер обновления версии.
@@ -62,41 +62,41 @@
   <!-- Основная форма диалога -->
   <form id="reviewForm" onsubmit="return submitOwnerReview(event);">
     <div class="review-card">
-      <span class="tabular" style="font-size:0.74rem;color:var(--blue);font-weight:700;">ВОПРОСЫ ПО ЭКРАНАМ (РАУНД 1)</span>
-      <h2 style="font-size:1.15rem;margin-top:6px;margin-bottom:14px;">Уточнения по текущей версии прототипа</h2>
+      <span class="tabular" style="font-size:0.74rem;color:var(--blue);font-weight:700;">ВОПРОСЫ ПО ЭКРАНАМ (РАУНД 2)</span>
+      <h2 style="font-size:1.15rem;margin-top:6px;margin-bottom:14px;">Уточнения по обновлённой версии прототипа</h2>
 
       <div class="form-group">
-        <label>1. Главная страница: какой вариант первого экрана оставляем в основу?</label>
-        <select name="q1_hero" class="form-control">
-          <option value="Вариант А (Схема врезки в ГЗУ)">Вариант А — Интерактивная схема врезки в ГЗУ</option>
-          <option value="Вариант Б (Инженерный HUD)">Вариант Б — Инженерный HUD с телеметрией</option>
-          <option value="Нужен гибрид обоих">Сделать гибрид / доработать (укажу в комментарии)</option>
+        <label>1. Главная страница (схема ГЗУ, метрики и подвал с двумя офисами): всё ли на месте?</label>
+        <select name="q1_main" class="form-control">
+          <option value="Устраивает полностью">Устраивает полностью</option>
+          <option value="Нужны точечные правки (укажу ниже)">Нужны точечные правки (укажу ниже)</option>
+          <option value="Пересмотреть акценты">Пересмотреть акценты</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label>2. Объекты и карта РФ: устраивает ли список из 6 станций и блок иных держателей?</label>
-        <input type="text" name="q2_objects" class="form-control" placeholder="Например: да / добавить ещё объект / убрать...">
+        <label>2. Объекты (ТЭС, ГРЭС, золоотвалы) и карта РФ: нужно ли добавить или изменить площадки?</label>
+        <input type="text" name="q2_objects" class="form-control" placeholder="Например: да / добавить объект / уточнить стадию...">
       </div>
 
       <div class="form-group">
-        <label>3. Первый передел (симулятор мощности и обвязка модулей): всё ли понятно?</label>
-        <input type="text" name="q3_stage1" class="form-control" placeholder="Комментарий по симулятору и схеме ГЗУ">
+        <label>3. Первый передел (симулятор, экономия НВОС/дамб, налоги и KPI государства): достаточно ли аргументов?</label>
+        <input type="text" name="q3_stage1" class="form-control" placeholder="Комментарий по цифрам и финансово-политическому блоку">
       </div>
 
       <div class="form-group">
-        <label>4. Второй передел (Sankey-граф, продукты и услуги): что скорректировать?</label>
-        <input type="text" name="q4_stage2" class="form-control" placeholder="Например: акценты по брикетам / Грунтобетону / др.">
+        <label>4. Второй передел и Экспорт (Sankey-граф, продукты, экспорт в АТР/СНГ): что скорректировать?</label>
+        <input type="text" name="q4_stage2" class="form-control" placeholder="Комментарий по продуктам и экспортному блоку">
       </div>
 
       <div class="form-group">
-        <label>5. О компании и демо закрытого контура: достаточно ли глубины?</label>
-        <input type="text" name="q5_portal" class="form-control" placeholder="Замечания по контактам, ролям или разделам кабинета">
+        <label>5. Услуги (отдельная страница: Грунтобетон, BOO/СП, аудит, подготовка к НИОКР): всё ли учтено?</label>
+        <input type="text" name="q5_services" class="form-control" placeholder="Что добавить или изменить в разделе Услуги">
       </div>
 
       <div class="form-group">
-        <label>6. Новости и пресс-центр: формат доски событий и ленты ЭЗЦ</label>
-        <input type="text" name="q6_news" class="form-control" placeholder="Что добавить в корпоративную ленту">
+        <label>6. О компании, карта площадки и Новости: замечания по контактам, карте или ленте</label>
+        <input type="text" name="q6_about_news" class="form-control" placeholder="Комментарий по контактам, Яндекс.Карте и новостям">
       </div>
     </div>
 
@@ -164,13 +164,13 @@
     e.preventDefault();
     const fd = new FormData(e.target);
     const lines = [
-      '*ПРАВКИ СОБСТВЕННИКА ПО ПРОТОТИПУ ЭМЛ (РАУНД 1)*',
-      `1. Hero: ${fd.get('q1_hero')}`,
-      `2. Объекты: ${fd.get('q2_objects') || 'без замечаний'}`,
-      `3. 1-й передел: ${fd.get('q3_stage1') || 'без замечаний'}`,
-      `4. 2-й передел: ${fd.get('q4_stage2') || 'без замечаний'}`,
-      `5. О компании/Контур: ${fd.get('q5_portal') || 'без замечаний'}`,
-      `6. Новости: ${fd.get('q6_news') || 'без замечаний'}`,
+      '*ПРАВКИ СОБСТВЕННИКА ПО ПРОТОТИПУ ЭМЛ (РАУНД 2)*',
+      `1. Главная и подвал: ${fd.get('q1_main')}`,
+      `2. Объекты и карта: ${fd.get('q2_objects') || 'без замечаний'}`,
+      `3. 1-й передел и KPI: ${fd.get('q3_stage1') || 'без замечаний'}`,
+      `4. 2-й передел и Экспорт: ${fd.get('q4_stage2') || 'без замечаний'}`,
+      `5. Услуги: ${fd.get('q5_services') || 'без замечаний'}`,
+      `6. О компании / Карта / Новости: ${fd.get('q6_about_news') || 'без замечаний'}`,
       '',
       `*Главный комментарий:*\n${fd.get('main_comment')}`
     ];
