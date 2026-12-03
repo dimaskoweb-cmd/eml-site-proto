@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Диалог с собственником (Раунд 1) — ООО «Экометт-Луч»</title>
+  <title>Моделирование прототипа сайта ЭМЛ — ООО «Экометт-Луч»</title>
   <link rel="stylesheet" href="assets/styles.css">
   <style>
     .review-wrap { max-width: 760px; margin: 0 auto; padding: 28px 16px 72px; }
@@ -12,7 +12,7 @@
       padding: 22px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
     }
     .timer-box {
-      display: none; text-align: center; padding: 40px 24px;
+      display: none; text-align: center; padding: 40px 24px; margin-bottom: 20px;
       background: linear-gradient(135deg, #0F172A, #1E3A8A); color: #fff;
       border-radius: 18px; box-shadow: var(--shadow-lg);
     }
@@ -21,9 +21,16 @@
       font-family: var(--font-mono); font-size: clamp(2.6rem, 7vw, 4rem);
       font-weight: 800; color: #6EE7B7; letter-spacing: 0.04em; margin: 16px 0;
     }
-    .admin-cfg {
-      margin-top: 24px; padding: 16px; border-radius: 12px;
-      background: #F8FAFC; border: 1px dashed #CBD5E1; font-size: 0.84rem;
+    .history-item {
+      padding: 14px; border-radius: 12px; background: var(--surface-alt);
+      border: 1px solid var(--border); margin-top: 12px;
+    }
+    .history-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      flex-wrap: wrap; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px;
+    }
+    .history-body {
+      white-space: pre-wrap; font-size: 0.85rem; color: var(--text); line-height: 1.5;
     }
   </style>
 </head>
@@ -31,17 +38,17 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href="index.html" class="brand"><span class="brand-mark">ЭМЛ</span><span>ДИАЛОГ ПО ПРОТОТИПУ</span></a>
+    <a href="index.html" class="brand"><span class="brand-mark">ЭМЛ</span><span>МОДЕЛИРОВАНИЕ САЙТА</span></a>
     <a href="index.html" class="btn-portal">← Вернуться на сайт</a>
   </div>
 </header>
 
 <main class="review-wrap">
   <div class="review-card" style="background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;border:none;">
-    <span class="eyebrow">Раунд 2 • Согласование архитектуры</span>
-    <h1 style="font-size:1.55rem;">Окно комментариев и правок для собственника</h1>
+    <span class="eyebrow">Раунд 3 • Переход к мультимедийному дизайну</span>
+    <h1 style="font-size:1.5rem;">Окно комментариев и правок для собственника</h1>
     <p style="font-size:0.9rem;color:#CBD5E1;margin-top:8px;">
-      Пройдите по 6 экранам прототипа, ответьте на короткие вопросы ниже и напишите в главном окне, что добавить, убрать или изменить. После отправки запустится 60-минутный таймер обновления версии.
+      Ответьте на актуальные вопросы по содержанию и дизайну будущего сайта. После отправки запустится 60-минутный таймер обновления, а сам комментарий сохранится в истории ниже с датой и временем.
     </p>
   </div>
 
@@ -50,7 +57,7 @@
     <span class="eyebrow">Комментарии отправлены</span>
     <h2 style="color:#fff;margin-top:8px;">Правки приняты в работу</h2>
     <p style="color:#CBD5E1;font-size:0.94rem;max-width:520px;margin:0 auto;">
-      Ваши замечания переданы. В течение этого времени обновляется структура, дизайн и список вопросов на ПК и на GitHub.
+      Ваши замечания зафиксированы в истории и переданы в работу. В течение этого времени обновляется структура, дизайн и следующий пакет вопросов на ПК и на GitHub.
     </p>
     <div id="timerDigits" class="timer-digits">60:00</div>
     <div id="deliveryChannels" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;"></div>
@@ -62,41 +69,32 @@
   <!-- Основная форма диалога -->
   <form id="reviewForm" onsubmit="return submitOwnerReview(event);">
     <div class="review-card">
-      <span class="tabular" style="font-size:0.74rem;color:var(--blue);font-weight:700;">ВОПРОСЫ ПО ЭКРАНАМ (РАУНД 2)</span>
-      <h2 style="font-size:1.15rem;margin-top:6px;margin-bottom:14px;">Уточнения по обновлённой версии прототипа</h2>
+      <span class="tabular" style="font-size:0.74rem;color:var(--blue);font-weight:700;">АКТУАЛЬНЫЕ ВОПРОСЫ ДЛЯ ФИНАЛИЗАЦИИ САЙТА</span>
+      <h2 style="font-size:1.15rem;margin-top:6px;margin-bottom:14px;">Уточнения к следующей итерации</h2>
 
       <div class="form-group">
-        <label>1. Главная страница (схема ГЗУ, метрики и подвал с двумя офисами): всё ли на месте?</label>
-        <select name="q1_main" class="form-control">
-          <option value="Устраивает полностью">Устраивает полностью</option>
-          <option value="Нужны точечные правки (укажу ниже)">Нужны точечные правки (укажу ниже)</option>
-          <option value="Пересмотреть акценты">Пересмотреть акценты</option>
-        </select>
+        <label>1. Мультимедийный дизайн и визуал: какие реальные фото/видео (Приморская ГРЭС, дорога «Грунтобетон», образцы продукции) нужно включить и какой общий тон оформления ближе?</label>
+        <input type="text" name="q1_design" class="form-control" placeholder="Например: фото комплекса в Лучегорске, 3D-рендеры, строгий инженерный стиль...">
       </div>
 
       <div class="form-group">
-        <label>2. Объекты (ТЭС, ГРЭС, золоотвалы) и карта РФ: нужно ли добавить или изменить площадки?</label>
-        <input type="text" name="q2_objects" class="form-control" placeholder="Например: да / добавить объект / уточнить стадию...">
+        <label>2. Экономика 1-го передела (НВОС, экономия на дамбах, налоги РФ): оставляем эти расчёты в открытом доступе или часть показателей переносим в закрытый контур?</label>
+        <input type="text" name="q2_economics" class="form-control" placeholder="Ваш комментарий по глубине раскрытия экономики">
       </div>
 
       <div class="form-group">
-        <label>3. Первый передел (симулятор, экономия НВОС/дамб, налоги и KPI государства): достаточно ли аргументов?</label>
-        <input type="text" name="q3_stage1" class="form-control" placeholder="Комментарий по цифрам и финансово-политическому блоку">
+        <label>3. Экспорт (2-й передел и Sankey): какие направления (КНР, АТР, СНГ) и условия поставки выделить сильнее всего?</label>
+        <input type="text" name="q3_export" class="form-control" placeholder="Комментарий по экспортному блоку">
       </div>
 
       <div class="form-group">
-        <label>4. Второй передел и Экспорт (Sankey-граф, продукты, экспорт в АТР/СНГ): что скорректировать?</label>
-        <input type="text" name="q4_stage2" class="form-control" placeholder="Комментарий по продуктам и экспортному блоку">
+        <label>4. Страница «Услуги» и закрытый контур (вход для новых участников/объектов): чего не хватает по перечню услуг и статусам движения?</label>
+        <input type="text" name="q4_services_portal" class="form-control" placeholder="Что добавить или скорректировать">
       </div>
 
       <div class="form-group">
-        <label>5. Услуги (отдельная страница: Грунтобетон, BOO/СП, аудит, подготовка к НИОКР): всё ли учтено?</label>
-        <input type="text" name="q5_services" class="form-control" placeholder="Что добавить или изменить в разделе Услуги">
-      </div>
-
-      <div class="form-group">
-        <label>6. О компании, карта площадки и Новости: замечания по контактам, карте или ленте</label>
-        <input type="text" name="q6_about_news" class="form-control" placeholder="Комментарий по контактам, Яндекс.Карте и новостям">
+        <label>5. Объекты, карта и контакты: нужно ли добавить новые площадки, изменить масштаб карты или уточнить детали по филиалам?</label>
+        <input type="text" name="q5_objects_contacts" class="form-control" placeholder="Замечания по объектам и контактам">
       </div>
     </div>
 
@@ -105,7 +103,7 @@
       <span class="tabular" style="font-size:0.74rem;color:var(--emerald);font-weight:700;">ГЛАВНОЕ ОКНО КОММЕНТАРИЯ СОБСТВЕННИКА</span>
       <h2 style="font-size:1.2rem;margin-top:6px;">Что добавить, убрать или изменить?</h2>
       <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
-        Опишите правки в свободной форме — по структуре, логике, текстам, цифрам или будущему мультимедийному дизайну.
+        Опишите правки в свободной форме — по структуре, логике, текстам, цифрам или мультимедийному дизайну.
       </p>
       <textarea name="main_comment" class="form-control" rows="5" placeholder="Напишите ваши замечания и задачи здесь..." required></textarea>
     </div>
@@ -114,10 +112,26 @@
       Отправить замечания в работу (запустить таймер 60 мин)
     </button>
   </form>
+
+  <!-- История отправленных комментариев (дублирование и аудит правок) -->
+  <section class="review-card" style="margin-top:22px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div>
+        <span class="tabular" style="font-size:0.74rem;color:var(--emerald);font-weight:700;">АРХИВ И ДУБЛИРОВАНИЕ</span>
+        <h2 style="font-size:1.15rem;margin-top:4px;">История отправленных комментариев</h2>
+      </div>
+      <span id="historyCount" class="badge badge-nir">0 записей</span>
+    </div>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">
+      Каждый отправленный блок вопросов и комментариев сохраняется здесь с точными датой и временем — на случай сбоя доставки в Telegram или для сверки истории правок.
+    </p>
+    <div id="historyList"></div>
+  </section>
 </main>
 
 <script>
   const TIMER_KEY = 'eml_review_deadline_v1';
+  const HISTORY_KEY = 'eml_review_history_v1';
   let timerInterval = null;
 
   function loadCfg() {
@@ -133,6 +147,35 @@
     }
     return { wa, tgToken, tgChat };
   }
+
+  function renderHistory() {
+    const items = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    document.getElementById('historyCount').textContent = `${items.length} зап.`;
+    const container = document.getElementById('historyList');
+    if (!items.length) {
+      container.innerHTML = '<div style="margin-top:12px;font-size:0.84rem;color:var(--text-muted);">Пока нет отправленных комментариев.</div>';
+      return;
+    }
+    container.innerHTML = items.map((item, idx) => `
+      <div class="history-item">
+        <div class="history-meta">
+          <strong class="tabular">${item.timestamp}</strong>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span class="badge ${item.tgSent ? 'badge-ope' : 'badge-tbd'}">${item.tgSent ? 'Telegram: доставлено' : 'Локальная копия'}</span>
+            <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:0.74rem;min-height:auto;" onclick="copyHistoryItem(${idx})">Копировать</button>
+          </div>
+        </div>
+        <div class="history-body">${item.text.replace(/</g, '&lt;')}</div>
+      </div>
+    `).join('');
+  }
+
+  window.copyHistoryItem = function (idx) {
+    const items = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    if (items[idx]) {
+      navigator.clipboard.writeText(items[idx].text);
+    }
+  };
 
   function startCountdown(deadlineMs) {
     document.getElementById('reviewForm').style.display = 'none';
@@ -162,22 +205,24 @@
 
   async function submitOwnerReview(e) {
     e.preventDefault();
+    const nowStr = new Date().toLocaleString('ru-RU', {
+      day: '2-digit', month: '2-digit', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    });
     const fd = new FormData(e.target);
     const lines = [
-      '*ПРАВКИ СОБСТВЕННИКА ПО ПРОТОТИПУ ЭМЛ (РАУНД 2)*',
-      `1. Главная и подвал: ${fd.get('q1_main')}`,
-      `2. Объекты и карта: ${fd.get('q2_objects') || 'без замечаний'}`,
-      `3. 1-й передел и KPI: ${fd.get('q3_stage1') || 'без замечаний'}`,
-      `4. 2-й передел и Экспорт: ${fd.get('q4_stage2') || 'без замечаний'}`,
-      `5. Услуги: ${fd.get('q5_services') || 'без замечаний'}`,
-      `6. О компании / Карта / Новости: ${fd.get('q6_about_news') || 'без замечаний'}`,
+      `ПРАВКИ СОБСТВЕННИКА ПО ПРОТОТИПУ ЭМЛ (${nowStr})`,
+      `1. Мультимедиа и дизайн: ${fd.get('q1_design') || 'без замечаний'}`,
+      `2. Экономика 1-го передела: ${fd.get('q2_economics') || 'без замечаний'}`,
+      `3. Экспорт и 2-й передел: ${fd.get('q3_export') || 'без замечаний'}`,
+      `4. Услуги и закрытый контур: ${fd.get('q4_services_portal') || 'без замечаний'}`,
+      `5. Объекты, карта и контакты: ${fd.get('q5_objects_contacts') || 'без замечаний'}`,
       '',
-      `*Главный комментарий:*\n${fd.get('main_comment')}`
+      `Главный комментарий:\n${fd.get('main_comment')}`
     ];
     const msg = lines.join('\n');
     const cfg = loadCfg();
 
-    // Автоматическая отправка в Telegram, если настроен бот
     let tgSent = false;
     if (cfg.tgToken && cfg.tgChat) {
       try {
@@ -190,14 +235,20 @@
       } catch (err) { console.warn(err); }
     }
 
+    // Сохраняем в локальную историю с датой и временем
+    const historyItems = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    historyItems.unshift({ timestamp: nowStr, text: msg, tgSent });
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(historyItems));
+    renderHistory();
+
     const channelsEl = document.getElementById('deliveryChannels');
     if (tgSent) {
-      channelsEl.innerHTML = '<span class="badge badge-ope">✓ Комментарии успешно доставлены</span>';
+      channelsEl.innerHTML = '<span class="badge badge-ope">✓ Комментарии успешно доставлены в Telegram</span>';
     } else {
       const waPhone = (cfg.wa || '').replace(/\D/g, '');
       const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
       channelsEl.innerHTML = `
-        <span class="badge badge-tbd">Telegram-бот не настроен — выберите резервный способ:</span>
+        <span class="badge badge-tbd">Сохранено в истории ниже — резервная отправка:</span>
         <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp">Отправить в WhatsApp</a>
         <button type="button" class="btn btn-secondary" onclick="navigator.clipboard.writeText(${JSON.stringify(msg)});this.textContent='Скопировано!';">Копировать текст</button>
       `;
@@ -210,6 +261,7 @@
   }
 
   loadCfg();
+  renderHistory();
   const savedDeadline = Number(localStorage.getItem(TIMER_KEY) || 0);
   if (savedDeadline > Date.now()) startCountdown(savedDeadline);
 </script>

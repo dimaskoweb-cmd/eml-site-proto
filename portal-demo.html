@@ -52,6 +52,7 @@
           <button class="portal-tab" onclick="openPortalTab('status', this)">2. Статусы объектов и ППР</button>
           <button class="portal-tab" onclick="openPortalTab('regs', this)">3. Регламенты и анализы</button>
           <button class="portal-tab" onclick="openPortalTab('calc', this)">4. Калькулятор CAPEX / OPEX</button>
+          <button class="portal-tab" onclick="openPortalTab('onboarding', this)">5. Новые участники и движение объектов</button>
         </div>
       </aside>
 
@@ -189,6 +190,52 @@
             </div>
           </div>
         </div>
+
+        <!-- Таб 5: Новые участники и движение статусов новых объектов -->
+        <div id="pane-onboarding" class="portal-pane card">
+          <span class="eyebrow">Воронка подключения</span>
+          <h2>Новые участники процессов и движение статусов объектов</h2>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">Мониторинг прохождения новых площадок и участников от первичного аудита до промышленной эксплуатации:</p>
+          <div class="stage-tracker" style="margin-bottom:18px;">
+            <span class="stage-step done">1. Заявка и доступ</span>
+            <span class="stage-step done">2. Аудит / Пробы</span>
+            <span class="stage-step active">3. НИР → НИОКР</span>
+            <span class="stage-step">4. Проект BOO / СП</span>
+            <span class="stage-step">5. ОПЭ и сбыт</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Новый объект / Участник</th>
+                  <th>Этап движения</th>
+                  <th>Текущий статус</th>
+                  <th>Следующий контрольный шаг</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Новый держатель отвала (входящий)</strong></td>
+                  <td>1. Заявка и доступ</td>
+                  <td><span class="badge badge-nir">Регистрация через login.html</span></td>
+                  <td>Назначение куратора и выездной аудит</td>
+                </tr>
+                <tr>
+                  <td><strong>Западно-Сибирская ТЭЦ</strong></td>
+                  <td>3. НИР → НИОКР</td>
+                  <td><span class="badge badge-invest">Адаптация типового ТЗ</span></td>
+                  <td>Утверждение программы испытаний</td>
+                </tr>
+                <tr>
+                  <td><strong>Площадки из перечня СФ</strong></td>
+                  <td>2. Аудит / Пробы</td>
+                  <td><span class="badge badge-tbd">Сбор исходных объёмов</span></td>
+                  <td>Открытие карточек и паспортов ЗШО</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -201,6 +248,9 @@
     document.querySelectorAll('.portal-pane').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('pane-' + id).classList.add('active');
+  }
+  if (location.hash === '#new-objects') {
+    openPortalTab('onboarding', document.querySelectorAll('.portal-tab')[4]);
   }
 </script>
 </body>

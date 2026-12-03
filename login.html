@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Вход в закрытый контур — ООО «Экометт-Луч»</title>
   <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: rgba(15, 23, 42, 0.8); padding: 4px; border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.25); margin-bottom: 18px;
+    }
+    .auth-tab {
+      padding: 9px 10px; border-radius: 8px; border: none; background: transparent;
+      color: #94A3B8; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .auth-tab.active { background: var(--blue); color: #fff; }
+    .auth-pane { display: none; }
+    .auth-pane.active { display: block; }
+  </style>
 </head>
 <body class="section-dark" style="min-height:100vh;display:flex;flex-direction:column;">
 
@@ -17,13 +31,18 @@
   </div>
 </header>
 
-<main style="flex:1;display:grid;place-items:center;padding:36px 20px;">
-  <div class="hud-panel" style="max-width:460px;width:100%;">
-    <span class="eyebrow">Закрытый контур сотрудников</span>
-    <h1 style="font-size:1.65rem;color:#fff;">Авторизация в портале</h1>
-    <p style="font-size:0.88rem;color:#94A3B8;margin-top:8px;">Ролевой доступ для собственников, управления, администрации и инженерных специалистов.</p>
+<main style="flex:1;display:grid;place-items:center;padding:36px 16px;">
+  <div class="hud-panel" style="max-width:500px;width:100%;">
+    <span class="eyebrow">Закрытый контур процессов и объектов</span>
+    <h1 style="font-size:1.55rem;color:#fff;margin-bottom:14px;">Портал ООО «Экометт-Луч»</h1>
 
-    <form style="margin-top:20px;" onsubmit="event.preventDefault(); location.href='portal-demo.html';">
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" onclick="switchAuth('existing', this)">Действующий участник</button>
+      <button type="button" class="auth-tab" onclick="switchAuth('new', this)">Новый участник / Объект</button>
+    </div>
+
+    <!-- Вход для действующего участника -->
+    <form id="pane-existing" class="auth-pane active" onsubmit="event.preventDefault(); location.href='portal-demo.html';">
       <div class="form-group">
         <label>Корпоративный логин / Email</label>
         <input type="text" class="form-control" value="demo-role@ecomett.ru" required>
@@ -41,14 +60,61 @@
           <option>Инженер / Технолог</option>
         </select>
       </div>
-      <button type="submit" class="btn btn-emerald" style="width:100%;margin-top:6px;">Войти в демо-макет закрытого контура →</button>
+      <button type="submit" class="btn btn-emerald" style="width:100%;margin-top:6px;">Войти в закрытый контур →</button>
     </form>
 
-    <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(148,163,184,0.2);font-size:0.78rem;color:#94A3B8;">
-      Модули контура: структура ролей и контактов • статусы объектов • регламенты модулей 1–3 • калькулятор CAPEX/OPEX.
-    </div>
+    <!-- Регистрация / вход для нового участника или нового объекта -->
+    <form id="pane-new" class="auth-pane" onsubmit="return handleB2BFormSubmit(this, 'Новый участник / Объект');">
+      <p style="font-size:0.84rem;color:#CBD5E1;margin-bottom:12px;">
+        Подключение нового участника процесса (владельца ТЭС/отвала, партнёра, подрядчика, нового специалиста) или регистрация нового объекта для отслеживания статусов движения.
+      </p>
+      <div class="form-group">
+        <label>Роль нового участника</label>
+        <select name="Роль" class="form-control">
+          <option>Представитель нового объекта (ТЭС / ГРЭС / золоотвал)</option>
+          <option>Инвестиционный или технологический партнёр</option>
+          <option>Подрядчик / Покупатель продукции</option>
+          <option>Новый сотрудник / Инженер</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Наименование объекта или организации</label>
+        <input type="text" name="Объект / Организация" class="form-control" placeholder="Например: ТЭЦ-3 / ООО ..." required>
+      </div>
+      <div class="form-group">
+        <label>Текущий статус движения объекта</label>
+        <select name="Стадия" class="form-control">
+          <option>Первичная заявка и аудит площадки</option>
+          <option>Отбор проб / НИР</option>
+          <option>Подготовка к НИОКР</option>
+          <option>Инвестиционный проект / ОПЭ</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Контактное лицо (Имя, телефон / email)</label>
+        <input type="text" name="Контакт" class="form-control" placeholder="Для выдачи доступа" required>
+      </div>
+      <label class="consent-check">
+        <input type="checkbox" name="consent" required>
+        <span>Согласен на обработку персональных данных (152-ФЗ РФ).</span>
+      </label>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Запросить доступ и статус →</button>
+      <div class="form-result"></div>
+      <div style="margin-top:12px;text-align:center;">
+        <a href="portal-demo.html#new-objects" style="font-size:0.82rem;color:#93C5FD;text-decoration:underline;">Посмотреть демо движения статусов новых объектов →</a>
+      </div>
+    </form>
   </div>
 </main>
 
+<script src="assets/app.js"></script>
+<script>
+  function switchAuth(mode, btn) {
+    document.querySelectorAll('.auth-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.auth-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pane-' + mode).classList.add('active');
+  }
+</script>
 </body>
 </html>
