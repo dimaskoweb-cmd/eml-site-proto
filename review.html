@@ -120,7 +120,10 @@
         <span class="tabular" style="font-size:0.74rem;color:var(--emerald);font-weight:700;">АРХИВ И ДУБЛИРОВАНИЕ</span>
         <h2 style="font-size:1.15rem;margin-top:4px;">История отправленных комментариев</h2>
       </div>
-      <span id="historyCount" class="badge badge-nir">0 записей</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span id="historyCount" class="badge badge-nir">0 записей</span>
+        <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:0.76rem;min-height:auto;" onclick="clearReviewHistory()">Очистить</button>
+      </div>
     </div>
     <p style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">
       Каждый отправленный блок вопросов и комментариев сохраняется здесь с точными датой и временем — на случай сбоя доставки в Telegram или для сверки истории правок.
@@ -131,8 +134,14 @@
 
 <script>
   const TIMER_KEY = 'eml_review_deadline_v1';
-  const HISTORY_KEY = 'eml_review_history_v1';
+  const HISTORY_KEY = 'eml_review_history_v2';
+  localStorage.removeItem('eml_review_history_v1');
   let timerInterval = null;
+
+  window.clearReviewHistory = function () {
+    localStorage.removeItem(HISTORY_KEY);
+    renderHistory();
+  };
 
   function loadCfg() {
     const p = new URLSearchParams(location.search);
