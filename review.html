@@ -143,6 +143,9 @@
     if (p.get('wa')) localStorage.setItem('eml_wa', wa);
     if (p.get('tg_token')) localStorage.setItem('eml_tg_token', tgToken);
     if (p.get('tg_chat')) localStorage.setItem('eml_tg_chat', tgChat);
+    if (p.has('tg_token') || p.has('tg_chat') || p.has('wa')) {
+      history.replaceState({}, '', location.pathname);
+    }
     document.getElementById('cfgWa').value = wa;
     document.getElementById('cfgTgToken').value = tgToken;
     document.getElementById('cfgTgChat').value = tgChat;
@@ -212,16 +215,18 @@
       } catch (err) { console.warn(err); }
     }
 
-    const waPhone = (cfg.wa || '').replace(/\D/g, '');
-    const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-    const ghIssueUrl = `https://github.com/dimaskoweb-cmd/eml-site-proto/issues/new?title=${encodeURIComponent('Правки собственника (Раунд 1)')}&body=${encodeURIComponent(msg)}`;
-
-    document.getElementById('deliveryChannels').innerHTML = `
-      ${tgSent ? '<span class="badge badge-ope">✓ Отправлено в Telegram автоматически</span>' : ''}
-      <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp">Отправить в WhatsApp</a>
-      <a href="${ghIssueUrl}" target="_blank" rel="noopener" class="btn btn-secondary">Сохранить в GitHub Issue</a>
-      <button type="button" class="btn btn-secondary" onclick="navigator.clipboard.writeText(${JSON.stringify(msg)});this.textContent='Скопировано!';">Копировать текст</button>
-    `;
+    const channelsEl = document.getElementById('deliveryChannels');
+    if (tgSent) {
+      channelsEl.innerHTML = '<span class="badge badge-ope">✓ Комментарии успешно доставлены</span>';
+    } else {
+      const waPhone = (cfg.wa || '').replace(/\D/g, '');
+      const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      channelsEl.innerHTML = `
+        <span class="badge badge-tbd">Telegram-бот не настроен — выберите резервный способ:</span>
+        <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp">Отправить в WhatsApp</a>
+        <button type="button" class="btn btn-secondary" onclick="navigator.clipboard.writeText(${JSON.stringify(msg)});this.textContent='Скопировано!';">Копировать текст</button>
+      `;
+    }
 
     const deadline = Date.now() + 15 * 60 * 1000;
     localStorage.setItem(TIMER_KEY, String(deadline));
