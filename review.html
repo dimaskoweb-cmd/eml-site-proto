@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Диалог с собственником (Раунд 1) — ООО «Экометт-Луч»</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .review-wrap { max-width: 760px; margin: 0 auto; padding: 28px 16px 72px; }
+    .review-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
+    }
+    .timer-box {
+      display: none; text-align: center; padding: 40px 24px;
+      background: linear-gradient(135deg, #0F172A, #1E3A8A); color: #fff;
+      border-radius: 18px; box-shadow: var(--shadow-lg);
+    }
+    .timer-box.active { display: block; }
+    .timer-digits {
+      font-family: var(--font-mono); font-size: clamp(2.6rem, 7vw, 4rem);
+      font-weight: 800; color: #6EE7B7; letter-spacing: 0.04em; margin: 16px 0;
+    }
+    .admin-cfg {
+      margin-top: 24px; padding: 16px; border-radius: 12px;
+      background: #F8FAFC; border: 1px dashed #CBD5E1; font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body style="background:#F1F5F9;">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand"><span class="brand-mark">ЭМЛ</span><span>ДИАЛОГ ПО ПРОТОТИПУ</span></a>
+    <a href="index.html" class="btn-portal">← Вернуться на сайт</a>
+  </div>
+</header>
+
+<main class="review-wrap">
+  <div class="review-card" style="background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;border:none;">
+    <span class="eyebrow">Раунд 1 • Согласование архитектуры</span>
+    <h1 style="font-size:1.55rem;">Окно комментариев и правок для собственника</h1>
+    <p style="font-size:0.9rem;color:#CBD5E1;margin-top:8px;">
+      Пройдите по 6 экранам прототипа, ответьте на короткие вопросы ниже и напишите в главном окне, что добавить, убрать или изменить. После отправки запустится 15-минутный таймер обновления версии.
+    </p>
+  </div>
+
+  <!-- Экран 15-минутного обратного таймера после отправки -->
+  <div id="timerScreen" class="timer-box">
+    <span class="eyebrow">Комментарии отправлены</span>
+    <h2 style="color:#fff;margin-top:8px;">Правки приняты в работу</h2>
+    <p style="color:#CBD5E1;font-size:0.94rem;max-width:520px;margin:0 auto;">
+      Ваши замечания переданы. В течение этого времени обновляется структура, дизайн и список вопросов на ПК и на GitHub.
+    </p>
+    <div id="timerDigits" class="timer-digits">15:00</div>
+    <div id="deliveryChannels" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;"></div>
+    <div style="margin-top:24px;">
+      <button type="button" class="btn btn-secondary" style="font-size:0.82rem;padding:8px 14px;" onclick="resetReviewTimer()">Открыть форму снова (добавить ещё комментарий)</button>
+    </div>
+  </div>
+
+  <!-- Основная форма диалога -->
+  <form id="reviewForm" onsubmit="return submitOwnerReview(event);">
+    <div class="review-card">
+      <span class="tabular" style="font-size:0.74rem;color:var(--blue);font-weight:700;">ВОПРОСЫ ПО ЭКРАНАМ (РАУНД 1)</span>
+      <h2 style="font-size:1.15rem;margin-top:6px;margin-bottom:14px;">Уточнения по текущей версии прототипа</h2>
+
+      <div class="form-group">
+        <label>1. Главная страница: какой вариант первого экрана оставляем в основу?</label>
+        <select name="q1_hero" class="form-control">
+          <option value="Вариант А (Схема врезки в ГЗУ)">Вариант А — Интерактивная схема врезки в ГЗУ</option>
+          <option value="Вариант Б (Инженерный HUD)">Вариант Б — Инженерный HUD с телеметрией</option>
+          <option value="Нужен гибрид обоих">Сделать гибрид / доработать (укажу в комментарии)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>2. Объекты и карта РФ: устраивает ли список из 6 станций и блок иных держателей?</label>
+        <input type="text" name="q2_objects" class="form-control" placeholder="Например: да / добавить ещё объект / убрать...">
+      </div>
+
+      <div class="form-group">
+        <label>3. Первый передел (симулятор мощности и обвязка модулей): всё ли понятно?</label>
+        <input type="text" name="q3_stage1" class="form-control" placeholder="Комментарий по симулятору и схеме ГЗУ">
+      </div>
+
+      <div class="form-group">
+        <label>4. Второй передел (Sankey-граф, продукты и услуги): что скорректировать?</label>
+        <input type="text" name="q4_stage2" class="form-control" placeholder="Например: акценты по брикетам / Грунтобетону / др.">
+      </div>
+
+      <div class="form-group">
+        <label>5. О компании и демо закрытого контура: достаточно ли глубины?</label>
+        <input type="text" name="q5_portal" class="form-control" placeholder="Замечания по контактам, ролям или разделам кабинета">
+      </div>
+
+      <div class="form-group">
+        <label>6. Новости и пресс-центр: формат доски событий и ленты ЭЗЦ</label>
+        <input type="text" name="q6_news" class="form-control" placeholder="Что добавить в корпоративную ленту">
+      </div>
+    </div>
+
+    <!-- Отдельное главное окно комментария собственника -->
+    <div class="review-card" style="border:2px solid #1E40AF;">
+      <span class="tabular" style="font-size:0.74rem;color:var(--emerald);font-weight:700;">ГЛАВНОЕ ОКНО КОММЕНТАРИЯ СОБСТВЕННИКА</span>
+      <h2 style="font-size:1.2rem;margin-top:6px;">Что добавить, убрать или изменить?</h2>
+      <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
+        Опишите правки в свободной форме — по структуре, логике, текстам, цифрам или будущему мультимедийному дизайну.
+      </p>
+      <textarea name="main_comment" class="form-control" rows="5" placeholder="Напишите ваши замечания и задачи здесь..." required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary" style="width:100%;padding:15px;font-size:1rem;">
+      Отправить замечания в работу (запустить таймер 15 мин)
+    </button>
+  </form>
+
+  <!-- Настройка каналов доставки (для администратора, хранится только в браузере) -->
+  <details class="admin-cfg">
+    <summary style="cursor:pointer;font-weight:700;color:var(--navy);">Настройка каналов доставки (WhatsApp + Telegram-бот)</summary>
+    <p style="color:var(--text-muted);margin-top:8px;">
+      Данные сохраняются локально в браузере (не попадают в публичный код GitHub). Можно также передать в ссылке: <code>?wa=79...&tg_token=...&tg_chat=...</code>
+    </p>
+    <div class="grid-3" style="gap:10px;margin-top:10px;">
+      <div class="form-group"><label>WhatsApp (79...)</label><input id="cfgWa" class="form-control" placeholder="79136010301"></div>
+      <div class="form-group"><label>Telegram Bot Token</label><input id="cfgTgToken" class="form-control" placeholder="123456:ABC..."></div>
+      <div class="form-group"><label>Telegram Chat ID</label><input id="cfgTgChat" class="form-control" placeholder="123456789"></div>
+    </div>
+    <button type="button" class="btn btn-outline" style="padding:7px 12px;font-size:0.8rem;" onclick="saveChannelCfg()">Сохранить настройки в браузере</button>
+    <span id="cfgSavedMsg" style="margin-left:8px;color:var(--emerald);font-weight:600;"></span>
+  </details>
+</main>
+
+<script>
+  const TIMER_KEY = 'eml_review_deadline_v1';
+  let timerInterval = null;
+
+  function loadCfg() {
+    const p = new URLSearchParams(location.search);
+    const wa = p.get('wa') || localStorage.getItem('eml_wa') || '';
+    const tgToken = p.get('tg_token') || localStorage.getItem('eml_tg_token') || '';
+    const tgChat = p.get('tg_chat') || localStorage.getItem('eml_tg_chat') || '';
+    if (p.get('wa')) localStorage.setItem('eml_wa', wa);
+    if (p.get('tg_token')) localStorage.setItem('eml_tg_token', tgToken);
+    if (p.get('tg_chat')) localStorage.setItem('eml_tg_chat', tgChat);
+    document.getElementById('cfgWa').value = wa;
+    document.getElementById('cfgTgToken').value = tgToken;
+    document.getElementById('cfgTgChat').value = tgChat;
+    return { wa, tgToken, tgChat };
+  }
+
+  function saveChannelCfg() {
+    localStorage.setItem('eml_wa', document.getElementById('cfgWa').value.trim());
+    localStorage.setItem('eml_tg_token', document.getElementById('cfgTgToken').value.trim());
+    localStorage.setItem('eml_tg_chat', document.getElementById('cfgTgChat').value.trim());
+    document.getElementById('cfgSavedMsg').textContent = 'Сохранено!';
+  }
+
+  function startCountdown(deadlineMs) {
+    document.getElementById('reviewForm').style.display = 'none';
+    document.getElementById('timerScreen').classList.add('active');
+    if (timerInterval) clearInterval(timerInterval);
+
+    function tick() {
+      const left = Math.max(0, Math.floor((deadlineMs - Date.now()) / 1000));
+      const m = String(Math.floor(left / 60)).padStart(2, '0');
+      const s = String(left % 60).padStart(2, '0');
+      document.getElementById('timerDigits').textContent = `${m}:${s}`;
+      if (left <= 0) {
+        clearInterval(timerInterval);
+        document.getElementById('timerDigits').textContent = '00:00';
+      }
+    }
+    tick();
+    timerInterval = setInterval(tick, 1000);
+  }
+
+  function resetReviewTimer() {
+    localStorage.removeItem(TIMER_KEY);
+    if (timerInterval) clearInterval(timerInterval);
+    document.getElementById('timerScreen').classList.remove('active');
+    document.getElementById('reviewForm').style.display = 'block';
+  }
+
+  async function submitOwnerReview(e) {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const lines = [
+      '*ПРАВКИ СОБСТВЕННИКА ПО ПРОТОТИПУ ЭМЛ (РАУНД 1)*',
+      `1. Hero: ${fd.get('q1_hero')}`,
+      `2. Объекты: ${fd.get('q2_objects') || 'без замечаний'}`,
+      `3. 1-й передел: ${fd.get('q3_stage1') || 'без замечаний'}`,
+      `4. 2-й передел: ${fd.get('q4_stage2') || 'без замечаний'}`,
+      `5. О компании/Контур: ${fd.get('q5_portal') || 'без замечаний'}`,
+      `6. Новости: ${fd.get('q6_news') || 'без замечаний'}`,
+      '',
+      `*Главный комментарий:*\n${fd.get('main_comment')}`
+    ];
+    const msg = lines.join('\n');
+    const cfg = loadCfg();
+
+    // Автоматическая отправка в Telegram, если настроен бот
+    let tgSent = false;
+    if (cfg.tgToken && cfg.tgChat) {
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${cfg.tgToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: cfg.tgChat, text: msg })
+        });
+        tgSent = res.ok;
+      } catch (err) { console.warn(err); }
+    }
+
+    const waPhone = (cfg.wa || '').replace(/\D/g, '');
+    const waUrl = waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    const ghIssueUrl = `https://github.com/dimaskoweb-cmd/eml-site-proto/issues/new?title=${encodeURIComponent('Правки собственника (Раунд 1)')}&body=${encodeURIComponent(msg)}`;
+
+    document.getElementById('deliveryChannels').innerHTML = `
+      ${tgSent ? '<span class="badge badge-ope">✓ Отправлено в Telegram автоматически</span>' : ''}
+      <a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-whatsapp">Отправить в WhatsApp</a>
+      <a href="${ghIssueUrl}" target="_blank" rel="noopener" class="btn btn-secondary">Сохранить в GitHub Issue</a>
+      <button type="button" class="btn btn-secondary" onclick="navigator.clipboard.writeText(${JSON.stringify(msg)});this.textContent='Скопировано!';">Копировать текст</button>
+    `;
+
+    const deadline = Date.now() + 15 * 60 * 1000;
+    localStorage.setItem(TIMER_KEY, String(deadline));
+    startCountdown(deadline);
+    return false;
+  }
+
+  loadCfg();
+  const savedDeadline = Number(localStorage.getItem(TIMER_KEY) || 0);
+  if (savedDeadline > Date.now()) startCountdown(savedDeadline);
+</script>
+</body>
+</html>
