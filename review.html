@@ -41,18 +41,18 @@
     <span class="eyebrow">Раунд 1 • Согласование архитектуры</span>
     <h1 style="font-size:1.55rem;">Окно комментариев и правок для собственника</h1>
     <p style="font-size:0.9rem;color:#CBD5E1;margin-top:8px;">
-      Пройдите по 6 экранам прототипа, ответьте на короткие вопросы ниже и напишите в главном окне, что добавить, убрать или изменить. После отправки запустится 15-минутный таймер обновления версии.
+      Пройдите по 6 экранам прототипа, ответьте на короткие вопросы ниже и напишите в главном окне, что добавить, убрать или изменить. После отправки запустится 60-минутный таймер обновления версии.
     </p>
   </div>
 
-  <!-- Экран 15-минутного обратного таймера после отправки -->
+  <!-- Экран 60-минутного обратного таймера после отправки -->
   <div id="timerScreen" class="timer-box">
     <span class="eyebrow">Комментарии отправлены</span>
     <h2 style="color:#fff;margin-top:8px;">Правки приняты в работу</h2>
     <p style="color:#CBD5E1;font-size:0.94rem;max-width:520px;margin:0 auto;">
       Ваши замечания переданы. В течение этого времени обновляется структура, дизайн и список вопросов на ПК и на GitHub.
     </p>
-    <div id="timerDigits" class="timer-digits">15:00</div>
+    <div id="timerDigits" class="timer-digits">60:00</div>
     <div id="deliveryChannels" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;"></div>
     <div style="margin-top:24px;">
       <button type="button" class="btn btn-secondary" style="font-size:0.82rem;padding:8px 14px;" onclick="resetReviewTimer()">Открыть форму снова (добавить ещё комментарий)</button>
@@ -111,24 +111,9 @@
     </div>
 
     <button type="submit" class="btn btn-primary" style="width:100%;padding:15px;font-size:1rem;">
-      Отправить замечания в работу (запустить таймер 15 мин)
+      Отправить замечания в работу (запустить таймер 60 мин)
     </button>
   </form>
-
-  <!-- Настройка каналов доставки (для администратора, хранится только в браузере) -->
-  <details class="admin-cfg">
-    <summary style="cursor:pointer;font-weight:700;color:var(--navy);">Настройка каналов доставки (WhatsApp + Telegram-бот)</summary>
-    <p style="color:var(--text-muted);margin-top:8px;">
-      Данные сохраняются локально в браузере (не попадают в публичный код GitHub). Можно также передать в ссылке: <code>?wa=79...&tg_token=...&tg_chat=...</code>
-    </p>
-    <div class="grid-3" style="gap:10px;margin-top:10px;">
-      <div class="form-group"><label>WhatsApp (79...)</label><input id="cfgWa" class="form-control" placeholder="79136010301"></div>
-      <div class="form-group"><label>Telegram Bot Token</label><input id="cfgTgToken" class="form-control" placeholder="123456:ABC..."></div>
-      <div class="form-group"><label>Telegram Chat ID</label><input id="cfgTgChat" class="form-control" placeholder="123456789"></div>
-    </div>
-    <button type="button" class="btn btn-outline" style="padding:7px 12px;font-size:0.8rem;" onclick="saveChannelCfg()">Сохранить настройки в браузере</button>
-    <span id="cfgSavedMsg" style="margin-left:8px;color:var(--emerald);font-weight:600;"></span>
-  </details>
 </main>
 
 <script>
@@ -146,17 +131,7 @@
     if (p.has('tg_token') || p.has('tg_chat') || p.has('wa')) {
       history.replaceState({}, '', location.pathname);
     }
-    document.getElementById('cfgWa').value = wa;
-    document.getElementById('cfgTgToken').value = tgToken;
-    document.getElementById('cfgTgChat').value = tgChat;
     return { wa, tgToken, tgChat };
-  }
-
-  function saveChannelCfg() {
-    localStorage.setItem('eml_wa', document.getElementById('cfgWa').value.trim());
-    localStorage.setItem('eml_tg_token', document.getElementById('cfgTgToken').value.trim());
-    localStorage.setItem('eml_tg_chat', document.getElementById('cfgTgChat').value.trim());
-    document.getElementById('cfgSavedMsg').textContent = 'Сохранено!';
   }
 
   function startCountdown(deadlineMs) {
@@ -228,7 +203,7 @@
       `;
     }
 
-    const deadline = Date.now() + 15 * 60 * 1000;
+    const deadline = Date.now() + 60 * 60 * 1000;
     localStorage.setItem(TIMER_KEY, String(deadline));
     startCountdown(deadline);
     return false;
