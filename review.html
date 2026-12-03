@@ -202,7 +202,9 @@
     localStorage.removeItem(TIMER_KEY);
     if (timerInterval) clearInterval(timerInterval);
     document.getElementById('timerScreen').classList.remove('active');
-    document.getElementById('reviewForm').style.display = 'block';
+    const form = document.getElementById('reviewForm');
+    form.reset();
+    form.style.display = 'block';
   }
 
   async function submitOwnerReview(e) {
@@ -224,6 +226,7 @@
     ];
     const msg = lines.join('\n');
     const cfg = loadCfg();
+    e.target.reset();
 
     let tgSent = false;
     if (cfg.tgToken && cfg.tgChat) {
